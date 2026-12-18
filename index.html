@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Analisis Prestasi Fizik (T4 → T5) — MRSM Beseri</title>
+  <!-- Pustaka Luaran: Chart.js (Graf), SheetJS (Excel/CSV), jsPDF (Muat Turun PDF A4) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1380px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
+    .badge-exam {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      vertical-align: middle;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-light { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-light:hover { background: var(--surface-alt); }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+    .btn-danger { background: #be123c; color: #fff; }
+    .btn-danger:hover { background: #9f1239; }
+    .btn-sm { padding: 5px 10px; font-size: 0.74rem; border-radius: 8px; }
+
+    .scale-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .scale-switch button {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .scale-switch button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+
+    /* Filters Grid */
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+    .field select:focus, .field input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Status Pills */
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pill {
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .pill.active {
+      outline: 2px solid var(--text);
+      outline-offset: 1px;
+    }
+    .pill-emerald { background: var(--emerald-soft); color: #065f46; border-color: #a7f3d0; }
+    .pill-cyan { background: var(--cyan-soft); color: #155e75; border-color: #a5f3fc; }
+    .pill-amber { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+    .pill-orange { background: var(--orange-soft); color: #9a3412; border-color: #fed7aa; }
+    .pill-rose { background: var(--rose-soft); color: #9f1239; border-color: #fecdd3; }
+    .pill-purple { background: var(--purple-soft); color: #5b21b6; border-color: #ddd6fe; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .kpi-label { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-val { font-size: 1.55rem; font-weight: 900; line-height: 1.15; margin-top: 4px; }
+    .kpi-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .kpi-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* Top 5 Lonjakan Strip */
+    .lonjakan-strip {
+      background: linear-gradient(90deg, #ecfeff 0%, #eff6ff 100%);
+      border: 1px solid #a5f3fc;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .lonjakan-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 1100px) { .lonjakan-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .lonjakan-grid { grid-template-columns: 1fr; } }
+
+    .lonjakan-item {
+      background: #fff;
+      border: 1px solid #a5f3fc;
+      border-radius: 11px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lonjakan-item:hover { border-color: #0891b2; box-shadow: var(--shadow-sm); }
+    .lonjakan-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .rank-tag { font-size: 0.68rem; font-weight: 800; background: #cffafe; color: #155e75; padding: 2px 6px; border-radius: 5px; }
+    .delta-pos { font-size: 0.8rem; font-weight: 900; color: #059669; }
+    .lonjakan-name { font-size: 0.78rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lonjakan-score { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 980px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box { position: relative; height: 270px; width: 100%; margin-top: 10px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    thead th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: center;
+    }
+    thead th.text-left { text-align: left; }
+    tbody td {
+      padding: 9px 9px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: center;
+      vertical-align: middle;
+    }
+    tbody td.text-left { text-align: left; }
+    tbody tr:hover { background: #f8fafc; }
+    tfoot td {
+      background: #eff6ff;
+      font-weight: 800;
+      padding: 10px 9px;
+      border-top: 2px solid #bfdbfe;
+      text-align: center;
+    }
+    tfoot td.text-left { text-align: left; }
+
+    .name-link {
+      background: none;
+      border: none;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+    }
+    .name-link:hover { color: var(--primary); text-decoration: underline; }
+    .group-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    /* Grade Badges */
+    .g-badge {
+      display: inline-block;
+      min-width: 26px;
+      padding: 1px 5px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      border-radius: 5px;
+      margin-left: 3px;
+      border: 1px solid transparent;
+    }
+    .g-A { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .g-B { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .g-C { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+    .g-D { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .g-E { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .g-G { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .g-TH { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .st-emerald { background: var(--emerald-soft); color: #065f46; border-color: #a7f3d0; }
+    .st-cyan { background: var(--cyan-soft); color: #155e75; border-color: #67e8f9; }
+    .st-amber { background: var(--amber-soft); color: #92400e; border-color: #fde68a; }
+    .st-orange { background: var(--orange-soft); color: #9a3412; border-color: #fed7aa; }
+    .st-rose { background: var(--rose-soft); color: #9f1239; border-color: #fecdd3; }
+    .st-purple { background: var(--purple-soft); color: #5b21b6; border-color: #ddd6fe; }
+    .st-indigo { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .st-slate { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    .col-highlight { background: #eff6ff !important; }
+    .trend-up { color: #059669; font-weight: 800; }
+    .trend-down { color: #e11d48; font-weight: 800; }
+    .trend-eq { color: #64748b; font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(15,23,42,0.28);
+    }
+    .modal-head {
+      background: #0f172a;
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #fff;
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-body { padding: 18px 22px; }
+    .tag-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      cursor: pointer;
+    }
+    .tag-btn:hover { background: #dbeafe; }
+
+    /* Slip A4 Preview */
+    .slip-sheet {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      background: #fff;
+      color: #0f172a;
+    }
+    .slip-header {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .slip-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .slip-sig {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 26px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .sig-line { border-top: 1px solid #334155; margin-top: 40px; padding-top: 6px; font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.success { background: #065f46; }
+    .toast.error { background: #be123c; }
+
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-light);
+      padding: 14px 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+            </svg>
+          </div>
+          <div>
+            <h1>
+              Dashboard Analisis Prestasi Fizik (T4 → T5)
+              <span class="badge-exam" id="examCountBadge">4 Peperiksaan Aktif</span>
+            </h1>
+            <p>MRSM Beseri • Kohort Aktif 137 Pelajar • Selaras Skala Gred Rasmi oneMRSM / SPM</p>
+          </div>
+        </div>
+        <div class="scale-switch" role="group" aria-label="Penukar Skala GP">
+          <button type="button" id="btnScaleSPM" class="active">Skala SPM (0–9)</button>
+          <button type="button" id="btnScaleMRSM">Skala MRSM (1–13)</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="btn btn-emerald" style="margin:0;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import Excel / CSV
+          <input type="file" id="fileImportInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+        </label>
+        <button type="button" class="btn btn-ghost" id="btnOpenSheetsModal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Google Sheets Live
+        </button>
+        <button type="button" class="btn btn-primary" id="btnOpenAddExamModal">
+          + Tambah Ujian
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnExportCsv">
+          Eksport CSV
+        </button>
+        <button type="button" class="btn btn-danger" id="btnResetData">
+          Reset Data
+        </button>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="card">
+      <div class="filters-grid">
+        <div class="field">
+          <label for="selectFromExam">Dari Ujian (Terdahulu)</label>
+          <select id="selectFromExam"></select>
+        </div>
+        <div class="field">
+          <label for="selectToExam">Ke Ujian (Terkini)</label>
+          <select id="selectToExam"></select>
+        </div>
+        <div class="field">
+          <label for="selectClass">Kelas</label>
+          <select id="selectClass"></select>
+        </div>
+        <div class="field">
+          <label for="selectGroup">Kumpulan / Homeroom</label>
+          <select id="selectGroup"></select>
+        </div>
+        <div class="field">
+          <label for="selectStatus">Kelompok Intervensi</label>
+          <select id="selectStatus">
+            <option value="ALL">Semua Pelajar</option>
+            <option value="CEMERLANG">🌟 Cemerlang (A+/A/A- ≥70)</option>
+            <option value="NEAR_MISS_A">🎯 Near-Miss A (B+/B 60–69)</option>
+            <option value="NEAR_MISS_LULUS">⚡ Near-Miss Lulus (D 40–49)</option>
+            <option value="KRITIKAL">⚠ Kritikal (G 0–29)</option>
+            <option value="MEROSOT_TERUK">📉 Merosot Teruk (≤ -10m)</option>
+            <option value="LONJAKAN_SAUJANA">🚀 Lonjakan Saujana (≥+15m / ≥3 GP)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="searchInput">Cari Nama / No. Maktab</label>
+          <input type="text" id="searchInput" placeholder="Taip nama atau RB..." />
+        </div>
+      </div>
+
+      <div class="pills-row" id="quickPills">
+        <button type="button" class="pill active" data-status="ALL">Semua (<span id="pillALL">0</span>)</button>
+        <button type="button" class="pill pill-emerald" data-status="CEMERLANG">🌟 Cemerlang (<span id="pillCEMERLANG">0</span>)</button>
+        <button type="button" class="pill pill-amber" data-status="NEAR_MISS_A">🎯 Near-Miss A (<span id="pillNEAR_MISS_A">0</span>)</button>
+        <button type="button" class="pill pill-orange" data-status="NEAR_MISS_LULUS">⚡ Near-Miss Lulus (<span id="pillNEAR_MISS_LULUS">0</span>)</button>
+        <button type="button" class="pill pill-rose" data-status="KRITIKAL">⚠ Kritikal G (<span id="pillKRITIKAL">0</span>)</button>
+        <button type="button" class="pill pill-purple" data-status="MEROSOT_TERUK">📉 Merosot Teruk (<span id="pillMEROSOT_TERUK">0</span>)</button>
+        <button type="button" class="pill pill-cyan" data-status="LONJAKAN_SAUJANA">🚀 Lonjakan Saujana (<span id="pillLONJAKAN_SAUJANA">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- 6 KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card" data-kpi-status="CEMERLANG" style="border-color:#a7f3d0;">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label" style="color:#065f46;">Cemerlang (A+/A/A-)</div>
+            <div class="kpi-val" style="color:#059669;" id="kpiCemerlang">0</div>
+          </div>
+          <div class="kpi-icon" style="background:#ecfdf5; color:#059669;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <div class="kpi-foot"><span id="kpiCemerlangPct">0.0%</span><span>≥ 70 markah</span></div>
+      </div>
+
+      <div class="kpi-card" data-kpi-status="NEAR_MISS_A" style="border-color:#fde68a;">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label" style="color:#92400e;">Near-Miss A (B+/B)</div>
+            <div class="kpi-val" style="color:#d97706;" id="kpiNearMissA">0</div>
+          </div>
+          <div class="kpi-icon" style="background:#fffbeb; color:#d97706;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+        </div>
+        <div class="kpi-foot"><span id="kpiNearMissAPct">0.0%</span><span>60–69 markah</span></div>
+      </div>
+
+      <div class="kpi-card" data-kpi-status="NEAR_MISS_LULUS" style="border-color:#fed7aa;">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label" style="color:#9a3412;">Near-Miss Lulus (D)</div>
+            <div class="kpi-val" style="color:#ea580c;" id="kpiNearMissLulus">0</div>
+          </div>
+          <div class="kpi-icon" style="background:#fff7ed; color:#ea580c;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+        <div class="kpi-foot"><span id="kpiNearMissLulusPct">0.0%</span><span>40–49 markah</span></div>
+      </div>
+
+      <div class="kpi-card" data-kpi-status="KRITIKAL" style="border-color:#fecdd3;">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label" style="color:#9f1239;">Kritikal (Gred G)</div>
+            <div class="kpi-val" style="color:#e11d48;" id="kpiKritikal">0</div>
+          </div>
+          <div class="kpi-icon" style="background:#fff1f2; color:#e11d48;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+        </div>
+        <div class="kpi-foot"><span id="kpiKritikalPct">0.0%</span><span>0–29 markah</span></div>
+      </div>
+
+      <div class="kpi-card" data-kpi-status="MEROSOT_TERUK" style="border-color:#ddd6fe;">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label" style="color:#5b21b6;">Merosot Teruk</div>
+            <div class="kpi-val" style="color:#7c3aed;" id="kpiMerosot">0</div>
+          </div>
+          <div class="kpi-icon" style="background:#f5f3ff; color:#7c3aed;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          </div>
+        </div>
+        <div class="kpi-foot"><span id="kpiMerosotPct">0.0%</span><span>≤ -10 markah</span></div>
+      </div>
+
+      <div class="kpi-card" data-kpi-status="LONJAKAN_SAUJANA" style="border-color:#67e8f9;">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label" style="color:#155e75;">🚀 Lonjakan Saujana</div>
+            <div class="kpi-val" style="color:#0891b2;" id="kpiLonjakan">0</div>
+          </div>
+          <div class="kpi-icon" style="background:#ecfeff; color:#0891b2;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+        </div>
+        <div class="kpi-foot"><span id="kpiLonjakanPct">0.0%</span><span>≥+15m / ≥3 GP</span></div>
+      </div>
+    </section>
+
+    <!-- TOP 5 LONJAKAN SAUJANA -->
+    <section class="lonjakan-strip">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="font-size:0.84rem; font-weight:800; color:#155e75;">
+          🚀 Top 5 Lonjakan Saujana <span id="lonjakanRangeText" style="font-weight:600; color:#0e7490;"></span>
+        </div>
+        <button type="button" class="btn btn-sm btn-light" id="btnViewAllLonjakan" style="color:#155e75; border-color:#a5f3fc;">
+          Lihat Semua →
+        </button>
+      </div>
+      <div class="lonjakan-grid" id="topLonjakanGrid"></div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts-grid">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title">Perbandingan GP Mengikut Kelas <span id="gpChartSubtitle" style="font-size:0.76rem; font-weight:600; color:#64748b;"></span></div>
+        <div class="card-sub">Nilai GP lebih rendah bermaksud prestasi lebih baik (0 = Terbaik pada Skala SPM).</div>
+        <div class="chart-box"><canvas id="gpClassChart"></canvas></div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title">Taburan Gred Keseluruhan <span id="distChartSubtitle" style="font-size:0.76rem; font-weight:600; color:#64748b;"></span></div>
+        <div class="card-sub">Bilangan pelajar mengikut gred rasmi oneMRSM / SPM.</div>
+        <div class="chart-box"><canvas id="gradeDistChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- CLASS SUMMARY TABLE -->
+    <section class="card" style="margin-top:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div>
+          <div class="card-title">Jadual Analisis Rasmi Mengikut Kelas <span id="summaryExamLabel" style="color:var(--primary);"></span></div>
+          <div class="card-sub" id="summaryScaleNote">Skala GP SPM Rasmi (0–9): A+=0, A=1, A-=2, B+=3, B=4, C+=5, C=6, D=7, E=8, G=9</div>
+        </div>
+        <div style="font-size:0.82rem; font-weight:800; background:#eff6ff; color:#1d4ed8; padding:6px 12px; border-radius:9px; border:1px solid #bfdbfe;">
+          Purata Markah: <span id="summaryAvgMark">0.00</span> | Lulus (≥40): <span id="summaryPassPct">0.0%</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="classSummaryTable">
+          <thead id="classSummaryHead"></thead>
+          <tbody id="classSummaryBody"></tbody>
+          <tfoot id="classSummaryFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- STUDENT LIST TABLE -->
+    <section class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <div class="card-title">Senarai Prestasi Individu <span id="studentCountBadge" style="font-size:0.74rem; background:#e2e8f0; color:#334155; padding:2px 8px; border-radius:999px;">137 pelajar</span></div>
+          <div class="card-sub">Klik pada <strong>Nama Pelajar</strong> untuk membuka graf perkembangan, catatan guru & muat turun Slip PDF (A4).</div>
+        </div>
+        <div class="field" style="min-width:220px;">
+          <select id="selectSort">
+            <option value="TO_DESC">Susun: Markah Terkini (Tinggi → Rendah)</option>
+            <option value="TO_ASC">Susun: Markah Terkini (Rendah → Tinggi)</option>
+            <option value="DELTA_DESC">Susun: Peningkatan Tertinggi (+)</option>
+            <option value="DELTA_ASC">Susun: Penurunan Terbesar (−)</option>
+            <option value="NAME_ASC">Susun: Nama (A → Z)</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="studentTableHead"></thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Unit Fizik • MRSM Beseri • Dashboard Analisis Prestasi Longitudinal (T4 → T5) • Data disimpan secara setempat dalam pelayar anda (v5_137).
+    </footer>
+  </div>
+
+  <!-- MODAL: PROFIL INDIVIDU -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <span id="mId" style="font-size:0.72rem; font-weight:800; background:rgba(59,130,246,0.3); color:#bfdbfe; padding:2px 8px; border-radius:6px;"></span>
+            <span id="mClass" style="font-size:0.72rem; font-weight:700; background:rgba(255,255,255,0.16); padding:2px 8px; border-radius:6px;"></span>
+            <span id="mGroup" style="font-size:0.72rem; font-weight:700; background:rgba(251,191,36,0.25); color:#fde68a; padding:2px 8px; border-radius:6px;"></span>
+          </div>
+          <h2 id="mName" style="font-size:1.12rem; font-weight:800;"></h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseStudentModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="mStatusBanner" style="padding:12px 14px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <span id="mStatusBadge" class="status-tag"></span>
+            <p id="mStatusDesc" style="font-size:0.78rem; margin-top:4px;"></p>
+          </div>
+          <div id="mDeltaSummary" style="font-size:0.84rem; font-weight:800;"></div>
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">Graf Perkembangan Markah Individu (T4 → T5)</div>
+          <div style="height:210px; position:relative;"><canvas id="studentLineChart"></canvas></div>
+        </div>
+
+        <div class="table-wrap" style="border:1px solid var(--border); border-radius:12px; margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-left">Peperiksaan</th>
+                <th>Markah</th>
+                <th>Gred</th>
+                <th>Mata GP</th>
+                <th>Beza dari Ujian Sebelum</th>
+              </tr>
+            </thead>
+            <tbody id="mExamRows"></tbody>
+          </table>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Catatan Intervensi Guru</span>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <button type="button" class="tag-btn" data-note-tag="Klinik Fizik">+ Klinik Fizik</button>
+              <button type="button" class="tag-btn" data-note-tag="Perjumpaan Waris">+ Perjumpaan Waris</button>
+              <button type="button" class="tag-btn" data-note-tag="Latih Tubi K2">+ Latih Tubi K2</button>
+              <button type="button" class="tag-btn" data-note-tag="Pemulihan Konsep">+ Pemulihan Konsep</button>
+            </div>
+          </div>
+          <textarea id="mNoteInput" rows="3" placeholder="Taip tindakan intervensi atau rekod perjumpaan murid..." style="width:100%; padding:9px; border:1px solid var(--border); border-radius:9px; font-family:inherit; font-size:0.82rem; resize:vertical;"></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px;">
+            <span id="mNoteSavedInfo" style="font-size:0.72rem; color:var(--text-light);"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveNote">Simpan Catatan</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-light" id="btnPreviewSlip">Pratonton Slip A4</button>
+          <button type="button" class="btn btn-emerald" id="btnDownloadPdf">Muat Turun PDF (A4)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRATONTON SLIP A4 -->
+  <div class="modal-backdrop" id="slipModal">
+    <div class="modal-panel" style="max-width:740px;">
+      <div class="modal-head">
+        <h2 style="font-size:1rem; font-weight:800;">Pratonton Slip Analisis Prestasi Individu (A4)</h2>
+        <button type="button" class="modal-close" id="btnCloseSlipModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="slip-sheet" id="slipSheetContent"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button type="button" class="btn btn-emerald" id="btnDownloadPdfFromSlip">Muat Turun PDF (A4)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE SHEETS LIVE -->
+  <div class="modal-backdrop" id="sheetsModal">
+    <div class="modal-panel" style="max-width:540px;">
+      <div class="modal-head">
+        <h2 style="font-size:1rem; font-weight:800;">Sambung Google Sheets (CSV URL)</h2>
+        <button type="button" class="modal-close" id="btnCloseSheetsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+          Tampal pautan <strong>Publish to Web (CSV)</strong> daripada Google Sheets induk yang mengandungi lajur <code>No Matrik</code>, <code>Nama</code>, <code>Kelas</code>, <code>Kumpulan</code>, dan lajur markah peperiksaan.
+        </p>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="sheetsUrlInput">URL CSV Google Sheets</label>
+          <input type="url" id="sheetsUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-primary" id="btnSyncSheets">Tarik Data Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH UJIAN -->
+  <div class="modal-backdrop" id="addExamModal">
+    <div class="modal-panel" style="max-width:460px;">
+      <div class="modal-head">
+        <h2 style="font-size:1rem; font-weight:800;">Tambah Peperiksaan Baharu</h2>
+        <button type="button" class="modal-close" id="btnCloseAddExamModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+          Cipta lajur peperiksaan baharu (contoh: <strong>Ujian 1 (T5)</strong> atau <strong>Percubaan SPM</strong>). Markah boleh diisi melalui Import Excel / CSV selepas ini.
+        </p>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="newExamNameInput">Nama Peperiksaan</label>
+          <input type="text" id="newExamNameInput" placeholder="Contoh: Ujian 1 (T5)" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-primary" id="btnConfirmAddExam">Tambah Ujian</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // ============================================================
+      // 1. DATA 137 PELAJAR AKTIF (RB231129 & RB231009 TELAH DIBUANG)
+      // ============================================================
+      const DEFAULT_EXAMS = ['US1 (T4)', 'Sem 1 (T4)', 'US2 (T4)', 'Final Sem 2 (T4)'];
+      const DEFAULT_STUDENTS = [
+        {"id":"RB264004","name":"ADAM DZAKWAN BIN HASMEEZAR","group":"T06","class":"4 ARDENT","scores":{"US1 (T4)":60,"Sem 1 (T4)":44,"US2 (T4)":55,"Final Sem 2 (T4)":52}},
+        {"id":"RB264053","name":"ADAM MUKHRIZ BIN MOHD MUSTAQIM","group":"T04","class":"4 ARDENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":56,"US2 (T4)":61,"Final Sem 2 (T4)":61}},
+        {"id":"RB231264","name":"AHMAD AQIB QAZI BIN NOOR ADIB","group":"N04","class":"4 ARDENT","scores":{"US1 (T4)":82,"Sem 1 (T4)":67,"US2 (T4)":60,"Final Sem 2 (T4)":61}},
+        {"id":"RB264009","name":"AHMED DEEDAT BIN SYAIFUL ISWADY","group":"T06","class":"4 ARDENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":35,"US2 (T4)":41,"Final Sem 2 (T4)":48}},
+        {"id":"RB264040","name":"ALIF IDLAN BIN MOHAMAD JAFRIYUSRIN","group":"D04","class":"4 ARDENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":52,"US2 (T4)":35,"Final Sem 2 (T4)":52}},
+        {"id":"KD231031","name":"AMIRUL ZUHAILY BIN ZULKHAIRI","group":"Z04","class":"4 ARDENT","scores":{"US1 (T4)":69,"Sem 1 (T4)":53,"US2 (T4)":70,"Final Sem 2 (T4)":52}},
+        {"id":"RB264011","name":"ANAS BIN ABDUL HASNAL","group":"T06","class":"4 ARDENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":56,"US2 (T4)":63,"Final Sem 2 (T4)":63}},
+        {"id":"RB264075","name":"ARIF FAHMI BIN IBRAHIM","group":"N05","class":"4 ARDENT","scores":{"US1 (T4)":null,"Sem 1 (T4)":32,"US2 (T4)":41,"Final Sem 2 (T4)":60}},
+        {"id":"RB231060","name":"AUFA NASUHA BINTI MAT JUSOH","group":"T05","class":"4 ARDENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":55,"US2 (T4)":43,"Final Sem 2 (T4)":46}},
+        {"id":"RB264068","name":"EMIR MIKHAIL BIN ABU HASAN","group":"T04","class":"4 ARDENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":23,"US2 (T4)":27,"Final Sem 2 (T4)":30}},
+        {"id":"RB231064","name":"ISMA DANISH BIN RASMAI @ ROSMI","group":"N05","class":"4 ARDENT","scores":{"US1 (T4)":65,"Sem 1 (T4)":66,"US2 (T4)":47,"Final Sem 2 (T4)":67}},
+        {"id":"RB264048","name":"KHALIF RAYYAN BIN BUDI KUSUMA","group":"T05","class":"4 ARDENT","scores":{"US1 (T4)":50,"Sem 1 (T4)":51,"US2 (T4)":60,"Final Sem 2 (T4)":51}},
+        {"id":"RB231074","name":"MARISSA NURZARA AIMEE BINTI MARZIMI","group":"Z04","class":"4 ARDENT","scores":{"US1 (T4)":80,"Sem 1 (T4)":60,"US2 (T4)":65,"Final Sem 2 (T4)":67}},
+        {"id":"RB264052","name":"MOHAMAD SYAHMI AZIM BIN MOHD SAIFUL AZAHAR","group":"N04","class":"4 ARDENT","scores":{"US1 (T4)":60,"Sem 1 (T4)":30,"US2 (T4)":51,"Final Sem 2 (T4)":52}},
+        {"id":"RB231111","name":"MUHAMMAD AIDIL ZAKWAN BIN MOHD ASRI","group":"Z04","class":"4 ARDENT","scores":{"US1 (T4)":85,"Sem 1 (T4)":78,"US2 (T4)":63,"Final Sem 2 (T4)":72}},
+        {"id":"RB264041","name":"MUHAMMAD AIMAN BIN MOHD AZREE","group":"Z06","class":"4 ARDENT","scores":{"US1 (T4)":70,"Sem 1 (T4)":65,"US2 (T4)":55,"Final Sem 2 (T4)":65}},
+        {"id":"RB231061","name":"MUHAMMAD FARHAN ADAM BIN MOHD ZAIN","group":"Z05","class":"4 ARDENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":70,"US2 (T4)":60,"Final Sem 2 (T4)":75}},
+        {"id":"RB264073","name":"MUHAMMAD HAZIQ ADDAM BIN BASRI","group":"D06","class":"4 ARDENT","scores":{"US1 (T4)":null,"Sem 1 (T4)":42,"US2 (T4)":63,"Final Sem 2 (T4)":55}},
+        {"id":"RB231157","name":"MUHAMMAD MUSTAQIM BIN MUKTAR","group":"D06","class":"4 ARDENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":63,"US2 (T4)":50,"Final Sem 2 (T4)":48}},
+        {"id":"RB231037","name":"NUR ALYSHA SAFIYA BINTI NOR AZLI KHAIRUL","group":"D05","class":"4 ARDENT","scores":{"US1 (T4)":47,"Sem 1 (T4)":38,"US2 (T4)":45,"Final Sem 2 (T4)":40}},
+        {"id":"RB264021","name":"NUR ARISSA QAISARA BINTI MOHD NIZUL IZHAM","group":"T05","class":"4 ARDENT","scores":{"US1 (T4)":60,"Sem 1 (T4)":50,"US2 (T4)":41,"Final Sem 2 (T4)":47}},
+        {"id":"RB231112","name":"NUR HUSNA BINTI MOHAMAD FAIRUS","group":"D06","class":"4 ARDENT","scores":{"US1 (T4)":88,"Sem 1 (T4)":72,"US2 (T4)":78,"Final Sem 2 (T4)":76}},
+        {"id":"RB231101","name":"NUR ZARA DELISHA BINTI AZMEER AZWAN","group":"N05","class":"4 ARDENT","scores":{"US1 (T4)":47,"Sem 1 (T4)":44,"US2 (T4)":43,"Final Sem 2 (T4)":44}},
+        {"id":"RB231150","name":"NURUL AINIE ANATI BINTI MOHD AZIZI","group":"T04","class":"4 ARDENT","scores":{"US1 (T4)":47,"Sem 1 (T4)":37,"US2 (T4)":27,"Final Sem 2 (T4)":37}},
+        {"id":"RB231118","name":"NURUL IMAN BINTI MOHAMMAD ZUHDI","group":"Z06","class":"4 ARDENT","scores":{"US1 (T4)":62,"Sem 1 (T4)":48,"US2 (T4)":65,"Final Sem 2 (T4)":51}},
+        {"id":"RB231097","name":"SITI NUR AMANI BINTI SHAMSUL IZRIN","group":"Z05","class":"4 ARDENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":47,"US2 (T4)":57,"Final Sem 2 (T4)":55}},
+        {"id":"RB231269","name":"ABRAHEM LAZIM HAQIMI BIN ABDUL LATIFF","group":"N04","class":"4 BRILLIANT","scores":{"US1 (T4)":65,"Sem 1 (T4)":50,"US2 (T4)":57,"Final Sem 2 (T4)":50}},
+        {"id":"RB231263","name":"ADAM HARIS BIN MUHD REDZUAN","group":"Z05","class":"4 BRILLIANT","scores":{"US1 (T4)":79,"Sem 1 (T4)":59,"US2 (T4)":53,"Final Sem 2 (T4)":71}},
+        {"id":"RB264065","name":"AHMAD NAQEEB BIN AHMAD RUHAIZAD","group":"D04","class":"4 BRILLIANT","scores":{"US1 (T4)":68,"Sem 1 (T4)":65,"US2 (T4)":57,"Final Sem 2 (T4)":71}},
+        {"id":"RB231033","name":"AIMAN MIKHAIL BIN AZRIL HASRAF","group":"T05","class":"4 BRILLIANT","scores":{"US1 (T4)":38,"Sem 1 (T4)":31,"US2 (T4)":60,"Final Sem 2 (T4)":39}},
+        {"id":"RB264044","name":"ALI EMRAN BIN ASNOR","group":"Z06","class":"4 BRILLIANT","scores":{"US1 (T4)":32,"Sem 1 (T4)":61,"US2 (T4)":47,"Final Sem 2 (T4)":60}},
+        {"id":"RB264010","name":"DHIA AMYRA DAMIA BINTI MOHD AMIN","group":"T04","class":"4 BRILLIANT","scores":{"US1 (T4)":82,"Sem 1 (T4)":67,"US2 (T4)":65,"Final Sem 2 (T4)":79}},
+        {"id":"RB264014","name":"ILMI MUHAMMAD BIN NURUL HAFIZ","group":"D05","class":"4 BRILLIANT","scores":{"US1 (T4)":47,"Sem 1 (T4)":62,"US2 (T4)":50,"Final Sem 2 (T4)":68}},
+        {"id":"RB264070","name":"IRSYAD AL-FATEH BIN MOHD NORDIN","group":"D05","class":"4 BRILLIANT","scores":{"US1 (T4)":null,"Sem 1 (T4)":50,"US2 (T4)":60,"Final Sem 2 (T4)":61}},
+        {"id":"RB231268","name":"MUHAMAD ALHAFIZ BIN ZULKIPLY","group":"D06","class":"4 BRILLIANT","scores":{"US1 (T4)":21,"Sem 1 (T4)":32,"US2 (T4)":41,"Final Sem 2 (T4)":32}},
+        {"id":"RB231219","name":"MUHAMMAD AIMAN IQBAL BIN ZABRI","group":"T05","class":"4 BRILLIANT","scores":{"US1 (T4)":41,"Sem 1 (T4)":49,"US2 (T4)":45,"Final Sem 2 (T4)":70}},
+        {"id":"RB231040","name":"MUHAMMAD IQBAL AFIQ BIN NORDI SYUHAIZI","group":"T04","class":"4 BRILLIANT","scores":{"US1 (T4)":44,"Sem 1 (T4)":45,"US2 (T4)":51,"Final Sem 2 (T4)":46}},
+        {"id":"RB231001","name":"NIK AHMAD DANISH BIN NIK LOKMAN HAKIM","group":"Z06","class":"4 BRILLIANT","scores":{"US1 (T4)":50,"Sem 1 (T4)":55,"US2 (T4)":61,"Final Sem 2 (T4)":62}},
+        {"id":"RB264057","name":"NOR ELISYA RAUDHAH BINTI NORHISHAM","group":"N04","class":"4 BRILLIANT","scores":{"US1 (T4)":41,"Sem 1 (T4)":40,"US2 (T4)":37,"Final Sem 2 (T4)":45}},
+        {"id":"RB231110","name":"NUR ALIYA BATRISYA BINTI FARRIS JASREEN","group":"D04","class":"4 BRILLIANT","scores":{"US1 (T4)":59,"Sem 1 (T4)":36,"US2 (T4)":70,"Final Sem 2 (T4)":65}},
+        {"id":"RB231013","name":"NUR FARIESYA IZZATI BINTI MOHAMAD NADZREEN","group":"D05","class":"4 BRILLIANT","scores":{"US1 (T4)":35,"Sem 1 (T4)":55,"US2 (T4)":61,"Final Sem 2 (T4)":40}},
+        {"id":"RB231012","name":"NUR HIDAYAH AWATIF BINTI ABDULLAH","group":"N05","class":"4 BRILLIANT","scores":{"US1 (T4)":53,"Sem 1 (T4)":55,"US2 (T4)":50,"Final Sem 2 (T4)":61}},
+        {"id":"RB231006","name":"NUR KAISYA MAISARA BINTI ASRI","group":"Z04","class":"4 BRILLIANT","scores":{"US1 (T4)":65,"Sem 1 (T4)":66,"US2 (T4)":53,"Final Sem 2 (T4)":70}},
+        {"id":"RB264017","name":"NUR QAIREEN ZHAFIRAH BINTI MOHD RIZAL","group":"Z06","class":"4 BRILLIANT","scores":{"US1 (T4)":74,"Sem 1 (T4)":58,"US2 (T4)":55,"Final Sem 2 (T4)":60}},
+        {"id":"RB231016","name":"NUR QAYSARA HUMAIRA BINTI MOHD ABD MUHAYMIN","group":"T04","class":"4 BRILLIANT","scores":{"US1 (T4)":56,"Sem 1 (T4)":58,"US2 (T4)":60,"Final Sem 2 (T4)":64}},
+        {"id":"RB231144","name":"NUR SYIFFA HUMAIRA BINTI MOHAMED EFFENDY","group":"Z06","class":"4 BRILLIANT","scores":{"US1 (T4)":62,"Sem 1 (T4)":55,"US2 (T4)":55,"Final Sem 2 (T4)":54}},
+        {"id":"RB231143","name":"PUTERI DAYANA BINTI MOHD ASRUL AFFENDI","group":"N04","class":"4 BRILLIANT","scores":{"US1 (T4)":32,"Sem 1 (T4)":28,"US2 (T4)":35,"Final Sem 2 (T4)":30}},
+        {"id":"RB231105","name":"RIA QHALISHA BINTI REDZUAN","group":"T04","class":"4 BRILLIANT","scores":{"US1 (T4)":50,"Sem 1 (T4)":41,"US2 (T4)":67,"Final Sem 2 (T4)":39}},
+        {"id":"RB264022","name":"SAFIYYA BINTI MUHAMMAD SHUFI","group":"T06","class":"4 BRILLIANT","scores":{"US1 (T4)":91,"Sem 1 (T4)":79,"US2 (T4)":63,"Final Sem 2 (T4)":86}},
+        {"id":"RB264036","name":"TASNEEM WAFIYYAH BINTI HASHIR AIMAN","group":"T05","class":"4 BRILLIANT","scores":{"US1 (T4)":23,"Sem 1 (T4)":42,"US2 (T4)":57,"Final Sem 2 (T4)":50}},
+        {"id":"RB231008","name":"AFIQ RASYAD BIN ANUAR","group":"D06","class":"4 COMPETENT","scores":{"US1 (T4)":88,"Sem 1 (T4)":60,"US2 (T4)":39,"Final Sem 2 (T4)":57}},
+        {"id":"RB231265","name":"AHMAD HADIF AMANI BIN HASMADI","group":"N05","class":"4 COMPETENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":33,"US2 (T4)":49,"Final Sem 2 (T4)":46}},
+        {"id":"RB264046","name":"ALEESYA BINTI NORMAN","group":"Z06","class":"4 COMPETENT","scores":{"US1 (T4)":50,"Sem 1 (T4)":52,"US2 (T4)":35,"Final Sem 2 (T4)":52}},
+        {"id":"RB231217","name":"AQIL RIFQI BIN ARZMI","group":"D06","class":"4 COMPETENT","scores":{"US1 (T4)":76,"Sem 1 (T4)":70,"US2 (T4)":71,"Final Sem 2 (T4)":66}},
+        {"id":"RB264045","name":"AZIFF DARIMI BIN MOHD AZAN","group":"T04","class":"4 COMPETENT","scores":{"US1 (T4)":59,"Sem 1 (T4)":72,"US2 (T4)":59,"Final Sem 2 (T4)":67}},
+        {"id":"RB264013","name":"DAMIA ZAHRA BINTI MOHD SHAH RIZAL","group":"D04","class":"4 COMPETENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":70,"US2 (T4)":49,"Final Sem 2 (T4)":58}},
+        {"id":"RB231051","name":"MUHAMMAD ADAM BIN MOHD NIZAM","group":"Z04","class":"4 COMPETENT","scores":{"US1 (T4)":91,"Sem 1 (T4)":72,"US2 (T4)":61,"Final Sem 2 (T4)":77}},
+        {"id":"RB231160","name":"MUHAMMAD ADAM FITRI BIN ZAKARIA","group":"Z05","class":"4 COMPETENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":28,"US2 (T4)":31,"Final Sem 2 (T4)":33}},
+        {"id":"RB264012","name":"MUHAMMAD ADAM HAIKAL BIN MOHD SYAZWAN","group":"Z06","class":"4 COMPETENT","scores":{"US1 (T4)":50,"Sem 1 (T4)":38,"US2 (T4)":31,"Final Sem 2 (T4)":33}},
+        {"id":"RB231165","name":"MUHAMMAD ANIQ IDZIAD BIN ROSMADI","group":"N05","class":"4 COMPETENT","scores":{"US1 (T4)":50,"Sem 1 (T4)":60,"US2 (T4)":65,"Final Sem 2 (T4)":70}},
+        {"id":"RB231262","name":"MUHAMMAD KHALID HAIQAL BIN MOHD KHALIL","group":"T05","class":"4 COMPETENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":47,"US2 (T4)":51,"Final Sem 2 (T4)":57}},
+        {"id":"RB231002","name":"MUHAMMAD ZHARIEF ADAM BIN KHAIRUL AZMEER","group":"Z04","class":"4 COMPETENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":53,"US2 (T4)":55,"Final Sem 2 (T4)":55}},
+        {"id":"RB231273","name":"NUR AISYAH BINTI AZIZAN","group":"T06","class":"4 COMPETENT","scores":{"US1 (T4)":32,"Sem 1 (T4)":31,"US2 (T4)":37,"Final Sem 2 (T4)":30}},
+        {"id":"RB264028","name":"NUR AZYANI FADHLIN BINTI MOHAMAD YAZID","group":"Z06","class":"4 COMPETENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":45,"US2 (T4)":45,"Final Sem 2 (T4)":50}},
+        {"id":"RB231226","name":"NURARIANA NATASYA BINTI MOHAMAD ZAMRI","group":"T06","class":"4 COMPETENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":36,"US2 (T4)":35,"Final Sem 2 (T4)":40}},
+        {"id":"RB231236","name":"NURUL ARMIRA FATIHAH BINTI AHMAD RIZAL","group":"N04","class":"4 COMPETENT","scores":{"US1 (T4)":32,"Sem 1 (T4)":40,"US2 (T4)":59,"Final Sem 2 (T4)":43}},
+        {"id":"RB231091","name":"NURUL HUDA BINTI HANAFI","group":"Z05","class":"4 COMPETENT","scores":{"US1 (T4)":65,"Sem 1 (T4)":55,"US2 (T4)":43,"Final Sem 2 (T4)":41}},
+        {"id":"RB231120","name":"RUZANNA BINTI MOHD RAFIQ","group":"Z05","class":"4 COMPETENT","scores":{"US1 (T4)":56,"Sem 1 (T4)":40,"US2 (T4)":39,"Final Sem 2 (T4)":43}},
+        {"id":"RB231114","name":"SHAHRIL SYAFIR BIN MOHD FUAD","group":"T04","class":"4 COMPETENT","scores":{"US1 (T4)":35,"Sem 1 (T4)":44,"US2 (T4)":47,"Final Sem 2 (T4)":55}},
+        {"id":"RB264007","name":"YUSRA BINTI YUSUFF","group":"D04","class":"4 COMPETENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":60,"US2 (T4)":57,"Final Sem 2 (T4)":60}},
+        {"id":"KG231070","name":"AMIR ZAFRAN BIN AZIZAN","group":"N04","class":"4 DILIGENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":34,"US2 (T4)":29,"Final Sem 2 (T4)":36}},
+        {"id":"RB264020","name":"AUNI NASUHA BINTI AHMAD TARMIZI","group":"T06","class":"4 DILIGENT","scores":{"US1 (T4)":65,"Sem 1 (T4)":55,"US2 (T4)":57,"Final Sem 2 (T4)":60}},
+        {"id":"RB231027","name":"DAMIA ERYNA BINTI IDIRWAN","group":"D05","class":"4 DILIGENT","scores":{"US1 (T4)":35,"Sem 1 (T4)":50,"US2 (T4)":50,"Final Sem 2 (T4)":47}},
+        {"id":"RB231039","name":"IRISSOFEA AKMAL BINTI MOHD FIRDAUS KAMAL","group":"N04","class":"4 DILIGENT","scores":{"US1 (T4)":74,"Sem 1 (T4)":43,"US2 (T4)":65,"Final Sem 2 (T4)":55}},
+        {"id":"RB264039","name":"MUHAMAD AFHAM ZUHRI BIN MOHD FISHAM","group":"N05","class":"4 DILIGENT","scores":{"US1 (T4)":85,"Sem 1 (T4)":82,"US2 (T4)":84,"Final Sem 2 (T4)":81}},
+        {"id":"RB231178","name":"MUHAMMAD AFEEF ALIUDDIN BIN HELMI","group":"Z06","class":"4 DILIGENT","scores":{"US1 (T4)":50,"Sem 1 (T4)":37,"US2 (T4)":33,"Final Sem 2 (T4)":45}},
+        {"id":"RB264074","name":"MUHAMMAD FATHIE BIN MOHD SAIFUL BAHRI","group":"D06","class":"4 DILIGENT","scores":{"US1 (T4)":null,"Sem 1 (T4)":63,"US2 (T4)":63,"Final Sem 2 (T4)":71}},
+        {"id":"RB264067","name":"MUHAMMAD HAIKAL BIN MOHD FARHAN","group":"T05","class":"4 DILIGENT","scores":{"US1 (T4)":32,"Sem 1 (T4)":23,"US2 (T4)":37,"Final Sem 2 (T4)":40}},
+        {"id":"RB264061","name":"MUHAMMAD HARITH IMAN BIN ZAM","group":"T06","class":"4 DILIGENT","scores":{"US1 (T4)":29,"Sem 1 (T4)":27,"US2 (T4)":37,"Final Sem 2 (T4)":36}},
+        {"id":"RB231053","name":"MUHAMMAD IKHWAN FARIS BIN MOHD KHAIRUL ANUAR","group":"D04","class":"4 DILIGENT","scores":{"US1 (T4)":74,"Sem 1 (T4)":60,"US2 (T4)":70,"Final Sem 2 (T4)":72}},
+        {"id":"RB231209","name":"MUHAMMAD IZZAN BIN MOHD YUSNI","group":"N04","class":"4 DILIGENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":48,"US2 (T4)":35,"Final Sem 2 (T4)":55}},
+        {"id":"RB231094","name":"MUHAMMAD RAFIEUDDIN ARSYAD BIN ZULKEFFLEY","group":"D05","class":"4 DILIGENT","scores":{"US1 (T4)":65,"Sem 1 (T4)":57,"US2 (T4)":45,"Final Sem 2 (T4)":60}},
+        {"id":"RB231215","name":"MUHAMMAD RIZQY BIN NORLIZAM","group":"Z04","class":"4 DILIGENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":46,"US2 (T4)":35,"Final Sem 2 (T4)":40}},
+        {"id":"RB231153","name":"NUR AIMI IZZATI BINTI ABDUL RAZAK","group":"N05","class":"4 DILIGENT","scores":{"US1 (T4)":56,"Sem 1 (T4)":55,"US2 (T4)":43,"Final Sem 2 (T4)":45}},
+        {"id":"RB264018","name":"NUR ANDREANNA DANIA BINTI MOHD HAFIZ","group":"D06","class":"4 DILIGENT","scores":{"US1 (T4)":50,"Sem 1 (T4)":48,"US2 (T4)":32,"Final Sem 2 (T4)":55}},
+        {"id":"RB231121","name":"NUR SYAFEA ZAFIRA BINTI MOHD ZULHAIMI","group":"T06","class":"4 DILIGENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":43,"US2 (T4)":30,"Final Sem 2 (T4)":30}},
+        {"id":"RB231155","name":"NURFAJARINA WADHIHAH BINTI ZULHILME","group":"D05","class":"4 DILIGENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":41,"US2 (T4)":45,"Final Sem 2 (T4)":40}},
+        {"id":"RB231127","name":"QISTINA BATRISYA BINTI MOHD IRFAN","group":"D05","class":"4 DILIGENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":40,"US2 (T4)":37,"Final Sem 2 (T4)":40}},
+        {"id":"RB264034","name":"RAISHA BINTI MOHAMAD FHARID","group":"Z05","class":"4 DILIGENT","scores":{"US1 (T4)":35,"Sem 1 (T4)":31,"US2 (T4)":45,"Final Sem 2 (T4)":32}},
+        {"id":"RB231234","name":"SURIA AQILAH BT AMIR HISHAM ALBAQRI","group":"D06","class":"4 DILIGENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":63,"US2 (T4)":55,"Final Sem 2 (T4)":67}},
+        {"id":"RB231049","name":"WAN MUHAMMAD HAZIQ BIN WAN ZAIMIZY","group":"T04","class":"4 DILIGENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":47,"US2 (T4)":41,"Final Sem 2 (T4)":57}},
+        {"id":"RB264006","name":"AHMAD DANIAL SHAFIY BIN MOHD REDZUAN","group":"Z06","class":"4 EFFICIENT","scores":{"US1 (T4)":35,"Sem 1 (T4)":28,"US2 (T4)":35,"Final Sem 2 (T4)":23}},
+        {"id":"RB231018","name":"AININ ZUHAYRA BINTI ZULAZMI","group":"D04","class":"4 EFFICIENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":38,"US2 (T4)":45,"Final Sem 2 (T4)":32}},
+        {"id":"RB231098","name":"ALEYSHA DARWISYAH BINTI MIRKHARIZAL","group":"N05","class":"4 EFFICIENT","scores":{"US1 (T4)":26,"Sem 1 (T4)":32,"US2 (T4)":43,"Final Sem 2 (T4)":45}},
+        {"id":"RB231224","name":"AR RAYYAN BIN ABDUL RAHMAN","group":"D06","class":"4 EFFICIENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":48,"US2 (T4)":37,"Final Sem 2 (T4)":45}},
+        {"id":"RB231058","name":"EIDA ALISHA BINTI QAMARUL AZMAN","group":"T06","class":"4 EFFICIENT","scores":{"US1 (T4)":53,"Sem 1 (T4)":43,"US2 (T4)":53,"Final Sem 2 (T4)":50}},
+        {"id":"RB231251","name":"IRFAN BIN NOR AZIZAM","group":"T05","class":"4 EFFICIENT","scores":{"US1 (T4)":68,"Sem 1 (T4)":61,"US2 (T4)":51,"Final Sem 2 (T4)":59}},
+        {"id":"RB231196","name":"IZZ MUQHOROBYN BIN MOHD SHAHIZAD","group":"T05","class":"4 EFFICIENT","scores":{"US1 (T4)":71,"Sem 1 (T4)":57,"US2 (T4)":43,"Final Sem 2 (T4)":56}},
+        {"id":"RB264008","name":"MUHAMMAD AIDIL HAIKAL BIN AAN SAPUTRA","group":"D05","class":"4 EFFICIENT","scores":{"US1 (T4)":47,"Sem 1 (T4)":31,"US2 (T4)":20,"Final Sem 2 (T4)":38}},
+        {"id":"RB231168","name":"MUHAMMAD ALIFF EMRAN BIN AZIZ","group":"D06","class":"4 EFFICIENT","scores":{"US1 (T4)":56,"Sem 1 (T4)":37,"US2 (T4)":18,"Final Sem 2 (T4)":39}},
+        {"id":"RB264059","name":"MUHAMMAD EDZRY NAUFAL BIN MOHD DANIAL","group":"Z04","class":"4 EFFICIENT","scores":{"US1 (T4)":56,"Sem 1 (T4)":56,"US2 (T4)":69,"Final Sem 2 (T4)":60}},
+        {"id":"RB264050","name":"MUHAMMAD FARISH ZAQUAN BIN NORHISAM","group":"D04","class":"4 EFFICIENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":47,"US2 (T4)":45,"Final Sem 2 (T4)":41}},
+        {"id":"RB231003","name":"NAQIB ZAFAR BIN NAJIB","group":"Z05","class":"4 EFFICIENT","scores":{"US1 (T4)":65,"Sem 1 (T4)":45,"US2 (T4)":31,"Final Sem 2 (T4)":52}},
+        {"id":"RB264043","name":"NIK ISMAHANIE BINTI NIK FIRDAUS","group":"Z04","class":"4 EFFICIENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":36,"US2 (T4)":33,"Final Sem 2 (T4)":35}},
+        {"id":"RB264064","name":"NOR ELIAS RAYYAN BIN NORHISHAM","group":"T06","class":"4 EFFICIENT","scores":{"US1 (T4)":44,"Sem 1 (T4)":45,"US2 (T4)":41,"Final Sem 2 (T4)":52}},
+        {"id":"RB231115","name":"NUR AINA AMIRA BINTI SAIFUL ZANUAR","group":"Z06","class":"4 EFFICIENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":27,"US2 (T4)":53,"Final Sem 2 (T4)":37}},
+        {"id":"RB231128","name":"NUR AINA ASYIQIN BINTI MOHD LUKMAN","group":"Z04","class":"4 EFFICIENT","scores":{"US1 (T4)":47,"Sem 1 (T4)":49,"US2 (T4)":53,"Final Sem 2 (T4)":53}},
+        {"id":"RB264003","name":"NUR ALYA BATRISYIA BINTI MOHD KHAIRI","group":"D04","class":"4 EFFICIENT","scores":{"US1 (T4)":29,"Sem 1 (T4)":35,"US2 (T4)":45,"Final Sem 2 (T4)":39}},
+        {"id":"RB231132","name":"NUR ALYAA SYAFIQAH BINTI MOHD FIKRI","group":"D04","class":"4 EFFICIENT","scores":{"US1 (T4)":76,"Sem 1 (T4)":61,"US2 (T4)":65,"Final Sem 2 (T4)":66}},
+        {"id":"RB231036","name":"NUR ARISHA ZULAIKHA BINTI MOHD SHAIFUL AZAD","group":"D06","class":"4 EFFICIENT","scores":{"US1 (T4)":41,"Sem 1 (T4)":40,"US2 (T4)":37,"Final Sem 2 (T4)":39}},
+        {"id":"RB231228","name":"NURUL HIDAYAH BINTI MOHAMAD SHAR FIKRI","group":"N04","class":"4 EFFICIENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":36,"US2 (T4)":35,"Final Sem 2 (T4)":39}},
+        {"id":"RB264066","name":"SAYYID AQLAN BIN SHAHANUN","group":"Z06","class":"4 EFFICIENT","scores":{"US1 (T4)":32,"Sem 1 (T4)":26,"US2 (T4)":61,"Final Sem 2 (T4)":44}},
+        {"id":"RB231187","name":"TENGKU RAYYAN ZULKARNAIN BIN ZULKIFLE","group":"Z05","class":"4 EFFICIENT","scores":{"US1 (T4)":38,"Sem 1 (T4)":32,"US2 (T4)":37,"Final Sem 2 (T4)":42}},
+        {"id":"RB231081","name":"WAN NUR AISYAH BINTI WAN NIZAM","group":"T05","class":"4 EFFICIENT","scores":{"US1 (T4)":65,"Sem 1 (T4)":60,"US2 (T4)":55,"Final Sem 2 (T4)":63}},
+        {"id":"RB264076","name":"AHMAD AYSAR BIN HELMI FADZLI","group":"T05","class":"4 FABULOUS","scores":{"US1 (T4)":null,"Sem 1 (T4)":64,"US2 (T4)":84,"Final Sem 2 (T4)":78}},
+        {"id":"RB231024","name":"AIN AFIFAH BINTI AHMAD","group":"D06","class":"4 FABULOUS","scores":{"US1 (T4)":79,"Sem 1 (T4)":61,"US2 (T4)":65,"Final Sem 2 (T4)":75}},
+        {"id":"RB231031","name":"AINUL BALQIS BINTI MAZRUL NIZAM","group":"D05","class":"4 FABULOUS","scores":{"US1 (T4)":53,"Sem 1 (T4)":44,"US2 (T4)":63,"Final Sem 2 (T4)":50}},
+        {"id":"RB231213","name":"AKIF NABHAN FITRY BIN AHMAD FAHMIE","group":"D05","class":"4 FABULOUS","scores":{"US1 (T4)":38,"Sem 1 (T4)":52,"US2 (T4)":49,"Final Sem 2 (T4)":54}},
+        {"id":"RB264031","name":"AZZAM BIN MOHD AMIN","group":"Z05","class":"4 FABULOUS","scores":{"US1 (T4)":74,"Sem 1 (T4)":59,"US2 (T4)":53,"Final Sem 2 (T4)":70}},
+        {"id":"RB231119","name":"FAIQAH AWFIYAH BINTI MOHD FAZIL NOR","group":"N05","class":"4 FABULOUS","scores":{"US1 (T4)":56,"Sem 1 (T4)":37,"US2 (T4)":53,"Final Sem 2 (T4)":53}},
+        {"id":"RB231211","name":"FARAH NURSYAMIMI BINTI MOHAMAD FAIRUL NIZAM","group":"D04","class":"4 FABULOUS","scores":{"US1 (T4)":32,"Sem 1 (T4)":25,"US2 (T4)":33,"Final Sem 2 (T4)":36}},
+        {"id":"RB264047","name":"MOHAMAD DAREUS HAIQAL BIN ZAHARIN","group":"N05","class":"4 FABULOUS","scores":{"US1 (T4)":71,"Sem 1 (T4)":65,"US2 (T4)":80,"Final Sem 2 (T4)":84}},
+        {"id":"RB264035","name":"MOHAMAD NAUFAL BIN MOHD NASIR","group":"N04","class":"4 FABULOUS","scores":{"US1 (T4)":47,"Sem 1 (T4)":48,"US2 (T4)":51,"Final Sem 2 (T4)":62}},
+        {"id":"RB231163","name":"MUHAMMAD ANAS RIDHAUDDIN BIN AZMI","group":"N04","class":"4 FABULOUS","scores":{"US1 (T4)":59,"Sem 1 (T4)":43,"US2 (T4)":53,"Final Sem 2 (T4)":40}},
+        {"id":"RB231199","name":"MUHAMMAD FARIS HAZMI BIN MOHAMED NORDIN","group":"N04","class":"4 FABULOUS","scores":{"US1 (T4)":41,"Sem 1 (T4)":30,"US2 (T4)":41,"Final Sem 2 (T4)":48}},
+        {"id":"RB264002","name":"MUHAMMAD ILHAM HANI BIN SAIFUL HASNOL","group":"T06","class":"4 FABULOUS","scores":{"US1 (T4)":71,"Sem 1 (T4)":59,"US2 (T4)":57,"Final Sem 2 (T4)":61}},
+        {"id":"RB264016","name":"MUHAMMAD SYAFIQ HAZMI BIN MOHD RAMADZAN","group":"T06","class":"4 FABULOUS","scores":{"US1 (T4)":50,"Sem 1 (T4)":43,"US2 (T4)":51,"Final Sem 2 (T4)":53}},
+        {"id":"RB264054","name":"MUHAMMAD WA'IE BIN MOHAMAD ROSHIDIN","group":"Z06","class":"4 FABULOUS","scores":{"US1 (T4)":44,"Sem 1 (T4)":37,"US2 (T4)":53,"Final Sem 2 (T4)":60}},
+        {"id":"RB231141","name":"NUR ARISSA BINTI REDZUAN","group":"T04","class":"4 FABULOUS","scores":{"US1 (T4)":38,"Sem 1 (T4)":31,"US2 (T4)":47,"Final Sem 2 (T4)":46}},
+        {"id":"RB231134","name":"NUR ASFA DINI BINTI MOHD YAZIR","group":"T05","class":"4 FABULOUS","scores":{"US1 (T4)":44,"Sem 1 (T4)":46,"US2 (T4)":53,"Final Sem 2 (T4)":46}},
+        {"id":"RB231026","name":"NUR IMAN ZAHRA'A BINTI MAZLAN","group":"N05","class":"4 FABULOUS","scores":{"US1 (T4)":18,"Sem 1 (T4)":29,"US2 (T4)":20,"Final Sem 2 (T4)":32}},
+        {"id":"RB231029","name":"NUR RAISYA ERYNA BINTI MOHD AZMI TAN","group":"Z05","class":"4 FABULOUS","scores":{"US1 (T4)":91,"Sem 1 (T4)":66,"US2 (T4)":61,"Final Sem 2 (T4)":66}},
+        {"id":"RB231202","name":"NURQASEH QISTINA BINTI ZULKHAIRI","group":"T06","class":"4 FABULOUS","scores":{"US1 (T4)":24,"Sem 1 (T4)":36,"US2 (T4)":53,"Final Sem 2 (T4)":39}},
+        {"id":"RB231152","name":"NURSYAFIQA BATRISYA BINTI AHMAD","group":"N04","class":"4 FABULOUS","scores":{"US1 (T4)":32,"Sem 1 (T4)":23,"US2 (T4)":37,"Final Sem 2 (T4)":36}},
+        {"id":"RB231270","name":"SITI NURNAQHIESSYA ADRIANA BINTI ROSNIEYZAM","group":"T04","class":"4 FABULOUS","scores":{"US1 (T4)":44,"Sem 1 (T4)":31,"US2 (T4)":41,"Final Sem 2 (T4)":37}},
+        {"id":"RB231245","name":"SITI SALSABILLA NURSYIFA BINTI SAIPULLIZAM","group":"Z04","class":"4 FABULOUS","scores":{"US1 (T4)":32,"Sem 1 (T4)":34,"US2 (T4)":39,"Final Sem 2 (T4)":30}},
+        {"id":"RB264033","name":"SYAHRIL AMSYAR BIN MOHAMED LUTFI","group":"D05","class":"4 FABULOUS","scores":{"US1 (T4)":53,"Sem 1 (T4)":66,"US2 (T4)":71,"Final Sem 2 (T4)":65}}
+      ];
+
+      // ============================================================
+      // 2. STATE & LOCAL STORAGE (v5_137)
+      // ============================================================
+      const STORAGE_KEY_DATA = 'fizik_mrsm_v5_137';
+      const STORAGE_KEY_NOTES = 'fizik_mrsm_notes_v5';
+      const GRADE_ORDER = ['A+', 'A', 'A-', 'B+', 'B', 'C+', 'C', 'D', 'E', 'G'];
+
+      let students = [];
+      let examOrder = [];
+      let notesMap = {};
+      let scaleMode = 'SPM'; // 'SPM' (0-9) or 'MRSM' (1-13)
+      let fromExam = 'US2 (T4)';
+      let toExam = 'Final Sem 2 (T4)';
+      let currentModalStudentId = null;
+
+      let gpClassChart = null;
+      let gradeDistChart = null;
+      let studentLineChart = null;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_DATA);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed.students) && parsed.students.length > 0 && Array.isArray(parsed.examOrder)) {
+              students = parsed.students;
+              examOrder = parsed.examOrder;
+            } else {
+              throw new Error('Invalid saved data');
+            }
+          } else {
+            students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+            examOrder = [...DEFAULT_EXAMS];
+          }
+        } catch (e) {
+          students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+          examOrder = [...DEFAULT_EXAMS];
+        }
+
+        try {
+          notesMap = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES) || '{}') || {};
+        } catch (e) {
+          notesMap = {};
+        }
+
+        toExam = examOrder[examOrder.length - 1];
+        fromExam = examOrder.length >= 2 ? examOrder[examOrder.length - 2] : toExam;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({ students, examOrder }));
+        } catch (e) {
+          showToast('Amaran: Gagal menyimpan ke pelayar.', 'error');
+        }
+      }
+
+      function saveNotes() {
+        try {
+          localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notesMap));
+        } catch (e) { /* ignore */ }
+      }
+
+      // ============================================================
+      // 3. SKALA GRED RASMI oneMRSM / SPM (0-9) & MRSM (1-13)
+      // ============================================================
+      function getGradeInfo(mark, mode = scaleMode) {
+        if (mark === null || mark === undefined || isNaN(mark)) {
+          return { grade: 'TH', gp: null, spmGp: null, cls: 'g-TH' };
+        }
+        const m = Number(mark);
+        let grade = 'G', spmGp = 9, mrsmGp = 13, cls = 'g-G';
+        if (m >= 90) { grade = 'A+'; spmGp = 0; mrsmGp = 1; cls = 'g-A'; }
+        else if (m >= 75) { grade = 'A'; spmGp = 1; mrsmGp = 2; cls = 'g-A'; }
+        else if (m >= 70) { grade = 'A-'; spmGp = 2; mrsmGp = 3; cls = 'g-A'; }
+        else if (m >= 65) { grade = 'B+'; spmGp = 3; mrsmGp = 4; cls = 'g-B'; }
+        else if (m >= 60) { grade = 'B'; spmGp = 4; mrsmGp = 5; cls = 'g-B'; }
+        else if (m >= 55) { grade = 'C+'; spmGp = 5; mrsmGp = 7; cls = 'g-C'; }
+        else if (m >= 50) { grade = 'C'; spmGp = 6; mrsmGp = 8; cls = 'g-C'; }
+        else if (m >= 40) { grade = 'D'; spmGp = 7; mrsmGp = 10; cls = 'g-D'; }
+        else if (m >= 30) { grade = 'E'; spmGp = 8; mrsmGp = 11; cls = 'g-E'; }
+        else { grade = 'G'; spmGp = 9; mrsmGp = 13; cls = 'g-G'; }
+        return { grade, gp: mode === 'SPM' ? spmGp : mrsmGp, spmGp, cls };
+      }
+
+      function getChronologicalPair() {
+        const iFrom = examOrder.indexOf(fromExam);
+        const iTo = examOrder.indexOf(toExam);
+        if (iFrom > iTo) return { earlier: toExam, later: fromExam };
+        return { earlier: fromExam, later: toExam };
+      }
+
+      function getComparison(student) {
+        const { earlier, later } = getChronologicalPair();
+        const mEarlier = student.scores[earlier] ?? null;
+        const mLater = student.scores[later] ?? null;
+        if (mEarlier === null || mLater === null) {
+          return { scoreDelta: null, gpStep: null, earlier, later, mEarlier, mLater };
+        }
+        const gEarlier = getGradeInfo(mEarlier, 'SPM');
+        const gLater = getGradeInfo(mLater, 'SPM');
+        return {
+          scoreDelta: Number(mLater) - Number(mEarlier),
+          gpStep: gEarlier.spmGp - gLater.spmGp, // positif = gred meningkat (lebih baik)
+          earlier,
+          later,
+          mEarlier,
+          mLater
+        };
+      }
+
+      function isLonjakanSaujana(student) {
+        const { scoreDelta, gpStep } = getComparison(student);
+        if (scoreDelta === null && gpStep === null) return false;
+        return (scoreDelta !== null && scoreDelta >= 15) || (gpStep !== null && gpStep >= 3);
+      }
+
+      function classifyStudent(student) {
+        const { later, mLater, scoreDelta, gpStep } = getComparison(student);
+        const lonjakan = isLonjakanSaujana(student);
+
+        if (mLater === null || mLater === undefined) {
+          return { code: 'TIDAK_HADIR', label: 'Tidak Hadir', cls: 'st-slate', desc: 'Tiada markah direkodkan.', isLonjakan: false };
+        }
+        if (mLater >= 70) {
+          return { code: 'CEMERLANG', label: '🌟 Cemerlang', cls: 'st-emerald', desc: 'Pencapaian cemerlang (A+/A/A- ≥70). Kekalkan momentum ke arah A+ SPM.', isLonjakan: lonjakan };
+        }
+        if (mLater >= 60 && mLater <= 69) {
+          return { code: 'NEAR_MISS_A', label: '🎯 Near-Miss A', cls: 'st-amber', desc: 'Julat 60–69 (Gred B+/B). Sasaran utama lonjakan ke kelompok Gred A.', isLonjakan: lonjakan };
+        }
+        if (mLater < 30) {
+          return { code: 'KRITIKAL', label: '⚠ Kritikal (G)', cls: 'st-rose', desc: 'Markah di bawah 30 (Gred G). Wajib menyertai Klinik Fizik.', isLonjakan: false };
+        }
+        if (scoreDelta !== null && scoreDelta <= -10) {
+          return { code: 'MEROSOT_TERUK', label: '📉 Merosot Teruk', cls: 'st-purple', desc: `Markah jatuh ${Math.abs(scoreDelta)} markah pada ${later}.`, isLonjakan: false };
+        }
+        if (lonjakan) {
+          const stepTxt = gpStep && gpStep > 0 ? ` (+${gpStep} tangga GP)` : '';
+          return { code: 'LONJAKAN_SAUJANA', label: '🚀 Lonjakan Saujana', cls: 'st-cyan', desc: `Peningkatan drastik +${scoreDelta}m${stepTxt}.`, isLonjakan: true };
+        }
+        if (mLater >= 40 && mLater <= 49) {
+          return { code: 'NEAR_MISS_LULUS', label: '⚡ Near-Miss Lulus (D)', cls: 'st-orange', desc: 'Julat 40–49 (Gred D). Perlukan bimbingan untuk melepasi paras C (50).', isLonjakan: false };
+        }
+        return { code: 'LULUS', label: 'Lulus (C+/C/E)', cls: 'st-indigo', desc: 'Teruskan latih tubi berfokus untuk peningkatan gred.', isLonjakan: false };
+      }
+
+      // ============================================================
+      // 4. HELPERS UI & TOAST
+      // ============================================================
+      function showToast(msg, type = '') {
+        const el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.className = 'toast'; }, 3000);
+      }
+
+      function populateSelectors() {
+        document.getElementById('examCountBadge').textContent = `${examOrder.length} Peperiksaan Aktif`;
+
+        const sFrom = document.getElementById('selectFromExam');
+        const sTo = document.getElementById('selectToExam');
+        sFrom.innerHTML = examOrder.map(e => `<option value="${e}">${e}</option>`).join('');
+        sTo.innerHTML = examOrder.map(e => `<option value="${e}">${e}</option>`).join('');
+        sFrom.value = fromExam;
+        sTo.value = toExam;
+
+        const classes = [...new Set(students.map(s => s.class))].sort();
+        const sClass = document.getElementById('selectClass');
+        const prevClass = sClass.value || 'ALL';
+        sClass.innerHTML = `<option value="ALL">Semua Kelas (${classes.length})</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+        sClass.value = classes.includes(prevClass) ? prevClass : 'ALL';
+
+        const groups = [...new Set(students.map(s => s.group))].sort();
+        const sGroup = document.getElementById('selectGroup');
+        const prevGroup = sGroup.value || 'ALL';
+        sGroup.innerHTML = `<option value="ALL">Semua Kumpulan (${groups.length})</option>` + groups.map(g => `<option value="${g}">${g}</option>`).join('');
+        sGroup.value = groups.includes(prevGroup) ? prevGroup : 'ALL';
+      }
+
+      function getFilteredBaseCohort() {
+        const cls = document.getElementById('selectClass').value;
+        const grp = document.getElementById('selectGroup').value;
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        return students.filter(s => {
+          if (cls !== 'ALL' && s.class !== cls) return false;
+          if (grp !== 'ALL' && s.group !== grp) return false;
+          if (q && !s.name.toLowerCase().includes(q) && !s.id.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function computeExamStats(list, examName) {
+        const dist = {};
+        GRADE_ORDER.forEach(g => dist[g] = 0);
+        let valid = 0, sumMark = 0, sumGp = 0, pass40 = 0, th = 0;
+        list.forEach(s => {
+          const m = s.scores[examName] ?? null;
+          if (m === null || m === undefined || isNaN(m)) { th++; return; }
+          valid++;
+          sumMark += Number(m);
+          if (Number(m) >= 40) pass40++;
+          const g = getGradeInfo(m, scaleMode);
+          dist[g.grade]++;
+          sumGp += g.gp;
+        });
+        return {
+          valid, th, dist,
+          avgMark: valid > 0 ? sumMark / valid : 0,
+          gp: valid > 0 ? sumGp / valid : 0,
+          passPct: valid > 0 ? (pass40 / valid) * 100 : 0
+        };
+      }
+
+      // ============================================================
+      // 5. RENDER DASHBOARD
+      // ============================================================
+      function refreshDashboard() {
+        const { earlier, later } = getChronologicalPair();
+        const cohort = getFilteredBaseCohort();
+        const statusFilter = document.getElementById('selectStatus').value;
+
+        // Kiraan Kelompok
+        const counts = { ALL: cohort.length, CEMERLANG: 0, NEAR_MISS_A: 0, NEAR_MISS_LULUS: 0, KRITIKAL: 0, MEROSOT_TERUK: 0, LONJAKAN_SAUJANA: 0 };
+        cohort.forEach(s => {
+          const { mLater, scoreDelta } = getComparison(s);
+          if (mLater !== null) {
+            if (mLater >= 70) counts.CEMERLANG++;
+            if (mLater >= 60 && mLater <= 69) counts.NEAR_MISS_A++;
+            if (mLater >= 40 && mLater <= 49) counts.NEAR_MISS_LULUS++;
+            if (mLater < 30) counts.KRITIKAL++;
+          }
+          if (scoreDelta !== null && scoreDelta <= -10) counts.MEROSOT_TERUK++;
+          if (isLonjakanSaujana(s)) counts.LONJAKAN_SAUJANA++;
+        });
+
+        const totalValid = cohort.filter(s => s.scores[later] !== null && s.scores[later] !== undefined).length || 1;
+        document.getElementById('kpiCemerlang').textContent = counts.CEMERLANG;
+        document.getElementById('kpiCemerlangPct').textContent = `${((counts.CEMERLANG / totalValid) * 100).toFixed(1)}%`;
+        document.getElementById('kpiNearMissA').textContent = counts.NEAR_MISS_A;
+        document.getElementById('kpiNearMissAPct').textContent = `${((counts.NEAR_MISS_A / totalValid) * 100).toFixed(1)}%`;
+        document.getElementById('kpiNearMissLulus').textContent = counts.NEAR_MISS_LULUS;
+        document.getElementById('kpiNearMissLulusPct').textContent = `${((counts.NEAR_MISS_LULUS / totalValid) * 100).toFixed(1)}%`;
+        document.getElementById('kpiKritikal').textContent = counts.KRITIKAL;
+        document.getElementById('kpiKritikalPct').textContent = `${((counts.KRITIKAL / totalValid) * 100).toFixed(1)}%`;
+        document.getElementById('kpiMerosot').textContent = counts.MEROSOT_TERUK;
+        document.getElementById('kpiMerosotPct').textContent = `${((counts.MEROSOT_TERUK / totalValid) * 100).toFixed(1)}%`;
+        document.getElementById('kpiLonjakan').textContent = counts.LONJAKAN_SAUJANA;
+        document.getElementById('kpiLonjakanPct').textContent = `${((counts.LONJAKAN_SAUJANA / totalValid) * 100).toFixed(1)}%`;
+
+        Object.keys(counts).forEach(k => {
+          const el = document.getElementById('pill' + k);
+          if (el) el.textContent = counts[k];
+        });
+
+        document.querySelectorAll('#quickPills .pill').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-status') === statusFilter);
+        });
+
+        // Top 5 Lonjakan Saujana
+        renderTopLonjakan(cohort, earlier, later);
+
+        // Graf
+        renderCharts(cohort, earlier, later);
+
+        // Jadual Ringkasan Kelas
+        renderClassSummaryTable(later);
+
+        // Tapisan status untuk jadual individu
+        const finalList = cohort.filter(s => {
+          if (statusFilter === 'ALL') return true;
+          const { mLater, scoreDelta } = getComparison(s);
+          if (statusFilter === 'CEMERLANG') return mLater !== null && mLater >= 70;
+          if (statusFilter === 'NEAR_MISS_A') return mLater !== null && mLater >= 60 && mLater <= 69;
+          if (statusFilter === 'NEAR_MISS_LULUS') return mLater !== null && mLater >= 40 && mLater <= 49;
+          if (statusFilter === 'KRITIKAL') return mLater !== null && mLater < 30;
+          if (statusFilter === 'MEROSOT_TERUK') return scoreDelta !== null && scoreDelta <= -10;
+          if (statusFilter === 'LONJAKAN_SAUJANA') return isLonjakanSaujana(s);
+          return true;
+        });
+
+        renderStudentTable(finalList, earlier, later);
+      }
+
+      function renderTopLonjakan(cohort, earlier, later) {
+        document.getElementById('lonjakanRangeText').textContent = earlier === later ? `(${later})` : `(${earlier} → ${later})`;
+        const top5 = cohort
+          .map(s => ({ s, cmp: getComparison(s) }))
+          .filter(x => x.cmp.scoreDelta !== null && x.cmp.scoreDelta > 0)
+          .sort((a, b) => b.cmp.scoreDelta - a.cmp.scoreDelta || (b.cmp.gpStep || 0) - (a.cmp.gpStep || 0))
+          .slice(0, 5);
+
+        const grid = document.getElementById('topLonjakanGrid');
+        if (top5.length === 0) {
+          grid.innerHTML = `<div style="font-size:0.8rem; color:#475569;">Tiada lonjakan markah bagi perbandingan ini.</div>`;
+          return;
+        }
+        grid.innerHTML = top5.map((item, idx) => {
+          const { s, cmp } = item;
+          const gpTxt = cmp.gpStep > 0 ? ` • ▲${cmp.gpStep} GP` : '';
+          return `
+            <button type="button" class="lonjakan-item" data-open-student="${s.id}">
+              <div class="lonjakan-item-top">
+                <span class="rank-tag">#${idx + 1} • ${s.class.replace(/^4\s+|^5\s+/, '')}</span>
+                <span class="delta-pos">+${cmp.scoreDelta}m</span>
+              </div>
+              <div class="lonjakan-name" title="${s.name}">${s.name}</div>
+              <div class="lonjakan-score">${cmp.mEarlier} → <strong>${cmp.mLater}</strong>${gpTxt}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCharts(cohort, earlier, later) {
+        if (typeof Chart === 'undefined') return;
+        document.getElementById('gpChartSubtitle').textContent = earlier === later ? `(${later})` : `(${earlier} vs ${later})`;
+        document.getElementById('distChartSubtitle').textContent = `(${later})`;
+
+        const classes = [...new Set(cohort.map(s => s.class))].sort();
+        const labels = classes.map(c => c.replace(/^4\s+|^5\s+/, ''));
+        const dataEarlier = classes.map(c => Number(computeExamStats(cohort.filter(s => s.class === c), earlier).gp.toFixed(4)));
+        const dataLater = classes.map(c => Number(computeExamStats(cohort.filter(s => s.class === c), later).gp.toFixed(4)));
+
+        const ctx1 = document.getElementById('gpClassChart').getContext('2d');
+        if (gpClassChart) gpClassChart.destroy();
+        gpClassChart = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: earlier, data: dataEarlier, backgroundColor: '#94a3b8', borderRadius: 6 },
+              { label: later, data: dataLater, backgroundColor: '#2563eb', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                reverse: true,
+                min: 0,
+                max: scaleMode === 'SPM' ? 9 : 13,
+                title: { display: true, text: `GP ${scaleMode} (0 = Terbaik)` }
+              }
+            }
+          }
+        });
+
+        const statsLater = computeExamStats(cohort, later);
+        const ctx2 = document.getElementById('gradeDistChart').getContext('2d');
+        if (gradeDistChart) gradeDistChart.destroy();
+        gradeDistChart = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: GRADE_ORDER,
+            datasets: [{
+              label: 'Bil. Pelajar',
+              data: GRADE_ORDER.map(g => statsLater.dist[g]),
+              backgroundColor: ['#059669','#10b981','#34d399','#2563eb','#60a5fa','#6366f1','#818cf8','#f59e0b','#f97316','#e11d48'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+          }
+        });
+      }
+
+      function renderClassSummaryTable(examName) {
+        document.getElementById('summaryExamLabel').textContent = `• ${examName}`;
+        document.getElementById('summaryScaleNote').textContent = scaleMode === 'SPM'
+          ? 'Skala GP SPM Rasmi (0–9): A+=0, A=1, A-=2, B+=3, B=4, C+=5, C=6, D=7, E=8, G=9'
+          : 'Skala GP MRSM (1–13): A+=1, A=2, A-=3, B+=4, B=5, C+=7, C=8, D=10, E=11, G=13';
+
+        const classes = [...new Set(students.map(s => s.class))].sort();
+        const head = document.getElementById('classSummaryHead');
+        head.innerHTML = `
+          <tr>
+            <th class="text-left" rowspan="2">Kelas</th>
+            <th rowspan="2">Bil</th>
+            ${GRADE_ORDER.map(g => `<th colspan="2">${g}</th>`).join('')}
+            <th rowspan="2">GP</th>
+            <th rowspan="2">TH</th>
+          </tr>
+          <tr>
+            ${GRADE_ORDER.map(() => `<th>Bil</th><th>%</th>`).join('')}
+          </tr>
+        `;
+
+        const body = document.getElementById('classSummaryBody');
+        body.innerHTML = classes.map(cls => {
+          const list = students.filter(s => s.class === cls);
+          const st = computeExamStats(list, examName);
+          return `
+            <tr>
+              <td class="text-left" style="font-weight:800; white-space:nowrap;">${cls}</td>
+              <td>${st.valid}</td>
+              ${GRADE_ORDER.map(g => {
+                const c = st.dist[g];
+                const pct = st.valid > 0 ? ((c / st.valid) * 100).toFixed(1) : '0.0';
+                return `<td>${c}</td><td style="color:#64748b;">${pct}</td>`;
+              }).join('')}
+              <td style="font-weight:800; color:#1d4ed8;">${st.gp.toFixed(4)}</td>
+              <td>${st.th}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const overall = computeExamStats(students, examName);
+        document.getElementById('summaryAvgMark').textContent = overall.avgMark.toFixed(2);
+        document.getElementById('summaryPassPct').textContent = `${overall.passPct.toFixed(1)}%`;
+
+        document.getElementById('classSummaryFoot').innerHTML = `
+          <tr>
+            <td class="text-left">Gred Purata Tingkatan</td>
+            <td>${overall.valid}</td>
+            ${GRADE_ORDER.map(g => {
+              const c = overall.dist[g];
+              const pct = overall.valid > 0 ? ((c / overall.valid) * 100).toFixed(1) : '0.0';
+              return `<td>${c}</td><td>${pct}</td>`;
+            }).join('')}
+            <td style="color:#1d4ed8;">${overall.gp.toFixed(4)}</td>
+            <td>${overall.th}</td>
+          </tr>
+        `;
+      }
+
+      function renderStudentTable(list, earlier, later) {
+        document.getElementById('studentCountBadge').textContent = `${list.length} pelajar`;
+        const sortBy = document.getElementById('selectSort').value;
+
+        const sorted = [...list].sort((a, b) => {
+          const ca = getComparison(a);
+          const cb = getComparison(b);
+          if (sortBy === 'TO_DESC') return (cb.mLater ?? -1) - (ca.mLater ?? -1);
+          if (sortBy === 'TO_ASC') return (ca.mLater ?? 999) - (cb.mLater ?? 999);
+          if (sortBy === 'DELTA_DESC') return (cb.scoreDelta ?? -999) - (ca.scoreDelta ?? -999);
+          if (sortBy === 'DELTA_ASC') return (ca.scoreDelta ?? 999) - (cb.scoreDelta ?? 999);
+          return a.name.localeCompare(b.name);
+        });
+
+        document.getElementById('studentTableHead').innerHTML = `
+          <tr>
+            <th>No. Maktab</th>
+            <th class="text-left">Nama Pelajar</th>
+            <th>Kelas</th>
+            <th>Kump</th>
+            ${examOrder.map(e => `<th class="${e === later ? 'col-highlight' : ''}">${e}</th>`).join('')}
+            <th>Beza (${earlier} → ${later})</th>
+            <th class="text-left">Status / Intervensi</th>
+          </tr>
+        `;
+
+        const body = document.getElementById('studentTableBody');
+        if (sorted.length === 0) {
+          body.innerHTML = `<tr><td colspan="${6 + examOrder.length}" style="padding:24px; color:#64748b;">Tiada pelajar sepadan dengan tapisan semasa.</td></tr>`;
+          return;
+        }
+
+        body.innerHTML = sorted.map(s => {
+          const cmp = getComparison(s);
+          const st = classifyStudent(s);
+          let deltaHtml = `<span class="trend-eq">-</span>`;
+          if (cmp.scoreDelta !== null) {
+            const cls = cmp.scoreDelta > 0 ? 'trend-up' : (cmp.scoreDelta < 0 ? 'trend-down' : 'trend-eq');
+            const arrow = cmp.scoreDelta > 0 ? '▲' : (cmp.scoreDelta < 0 ? '▼' : '=');
+            const sign = cmp.scoreDelta > 0 ? '+' : '';
+            const gpTxt = cmp.gpStep !== 0 ? `<div style="font-size:0.68rem; color:#64748b;">${cmp.gpStep > 0 ? '▲' : '▼'} ${Math.abs(cmp.gpStep)} gred</div>` : '';
+            deltaHtml = `<div class="${cls}">${arrow} ${sign}${cmp.scoreDelta}m</div>${gpTxt}`;
+          }
+          const hasNote = Boolean(notesMap[s.id] && notesMap[s.id].text);
+
+          return `
+            <tr>
+              <td style="font-family:monospace; font-size:0.78rem; color:#475569;">${s.id}</td>
+              <td class="text-left" style="min-width:210px;">
+                <button type="button" class="name-link" data-open-student="${s.id}">${s.name}</button>
+              </td>
+              <td style="white-space:nowrap;">${s.class}</td>
+              <td><span class="group-tag">${s.group}</span></td>
+              ${examOrder.map(e => {
+                const m = s.scores[e] ?? null;
+                const g = getGradeInfo(m, scaleMode);
+                return `<td class="${e === later ? 'col-highlight' : ''}" style="white-space:nowrap;">
+                  ${m === null ? '<span style="color:#94a3b8;">TH</span>' : `<strong>${m}</strong><span class="g-badge ${g.cls}">${g.grade}</span>`}
+                </td>`;
+              }).join('')}
+              <td>${deltaHtml}</td>
+              <td class="text-left" style="white-space:nowrap;">
+                <span class="status-tag ${st.cls}">${st.label}</span>
+                ${st.isLonjakan && st.code !== 'LONJAKAN_SAUJANA' ? `<span class="status-tag st-cyan" style="margin-left:4px;">🚀 Lonjakan</span>` : ''}
+                ${hasNote ? `<span class="status-tag st-indigo" style="margin-left:4px;">📝 Nota</span>` : ''}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // ============================================================
+      // 6. MODAL PROFIL INDIVIDU, SLIP A4 & PDF (jsPDF)
+      // ============================================================
+      function openStudentModal(id) {
+        const s = students.find(x => x.id === id);
+        if (!s) return;
+        currentModalStudentId = id;
+
+        const cmp = getComparison(s);
+        const st = classifyStudent(s);
+
+        document.getElementById('mId').textContent = s.id;
+        document.getElementById('mClass').textContent = s.class;
+        document.getElementById('mGroup').textContent = `Kumpulan: ${s.group}`;
+        document.getElementById('mName').textContent = s.name;
+
+        const badge = document.getElementById('mStatusBadge');
+        badge.className = `status-tag ${st.cls}`;
+        badge.textContent = st.isLonjakan && st.code !== 'LONJAKAN_SAUJANA' ? `${st.label} • 🚀 Lonjakan Saujana` : st.label;
+        document.getElementById('mStatusDesc').textContent = st.desc;
+        document.getElementById('mDeltaSummary').textContent = cmp.scoreDelta !== null
+          ? `${cmp.earlier} → ${cmp.later}: ${cmp.scoreDelta >= 0 ? '+' : ''}${cmp.scoreDelta}m`
+          : '';
+
+        // Jadual setiap ujian
+        let prevMark = null;
+        document.getElementById('mExamRows').innerHTML = examOrder.map(e => {
+          const m = s.scores[e] ?? null;
+          const g = getGradeInfo(m, scaleMode);
+          let diffHtml = '-';
+          if (m !== null && prevMark !== null) {
+            const d = m - prevMark;
+            diffHtml = `<span class="${d > 0 ? 'trend-up' : d < 0 ? 'trend-down' : 'trend-eq'}">${d > 0 ? '+' : ''}${d}</span>`;
+          }
+          if (m !== null) prevMark = m;
+          return `
+            <tr>
+              <td class="text-left" style="font-weight:700;">${e}</td>
+              <td>${m === null ? 'TH' : m + '%'}</td>
+              <td><span class="g-badge ${g.cls}">${g.grade}</span></td>
+              <td>${g.gp === null ? '-' : g.gp}</td>
+              <td>${diffHtml}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // Catatan guru
+        const noteObj = notesMap[id] || { text: '', updatedAt: '' };
+        document.getElementById('mNoteInput').value = noteObj.text;
+        document.getElementById('mNoteSavedInfo').textContent = noteObj.updatedAt ? `Disimpan: ${noteObj.updatedAt}` : 'Belum ada catatan direkodkan.';
+
+        // Graf Garis Individu
+        if (typeof Chart !== 'undefined') {
+          const ctx = document.getElementById('studentLineChart').getContext('2d');
+          if (studentLineChart) studentLineChart.destroy();
+          studentLineChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: examOrder,
+              datasets: [
+                {
+                  label: 'Markah Fizik (%)',
+                  data: examOrder.map(e => s.scores[e] ?? null),
+                  borderColor: '#2563eb',
+                  backgroundColor: 'rgba(37,99,235,0.12)',
+                  tension: 0.25,
+                  fill: true,
+                  spanGaps: true,
+                  pointRadius: 5,
+                  pointBackgroundColor: '#2563eb'
+                },
+                {
+                  label: 'Gred A- (70%)',
+                  data: examOrder.map(() => 70),
+                  borderColor: '#059669',
+                  borderDash: [5, 5],
+                  pointRadius: 0,
+                  fill: false
+                },
+                {
+                  label: 'Lulus C (50%)',
+                  data: examOrder.map(() => 50),
+                  borderColor: '#d97706',
+                  borderDash: [4, 4],
+                  pointRadius: 0,
+                  fill: false
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { y: { min: 0, max: 100 } }
+            }
+          });
+        }
+
+        document.getElementById('studentModal').classList.add('open');
+      }
+
+      function openSlipPreview() {
+        const s = students.find(x => x.id === currentModalStudentId);
+        if (!s) return;
+        const st = classifyStudent(s);
+        const noteText = (notesMap[s.id] && notesMap[s.id].text) || '....................................................................................................';
+        const chartImg = studentLineChart ? studentLineChart.toBase64Image() : '';
+
+        const rows = examOrder.map(e => {
+          const m = s.scores[e] ?? null;
+          const g = getGradeInfo(m, scaleMode);
+          return `<tr><td class="text-left" style="font-weight:700;">${e}</td><td>${m === null ? 'TH' : m + '%'}</td><td>${g.grade}</td><td>${g.gp === null ? '-' : g.gp}</td></tr>`;
+        }).join('');
+
+        document.getElementById('slipSheetContent').innerHTML = `
+          <div class="slip-header">
+            <div style="font-size:0.78rem; font-weight:700; color:#475569;">MAKTAB RENDAH SAINS MARA BESERI • UNIT FIZIK</div>
+            <div style="font-size:1.1rem; font-weight:900; margin-top:2px;">SLIP ANALISIS PRESTASI INDIVIDU (T4 → T5)</div>
+          </div>
+          <div class="slip-meta">
+            <div><strong>Nama:</strong> ${s.name}</div>
+            <div><strong>No. Maktab:</strong> ${s.id}</div>
+            <div><strong>Kelas:</strong> ${s.class}</div>
+            <div><strong>Kumpulan:</strong> ${s.group}</div>
+            <div style="grid-column:1 / -1;"><strong>Status Semasa:</strong> ${st.label.replace(/^[^\w]+/, '')}${st.isLonjakan && st.code !== 'LONJAKAN_SAUJANA' ? ' | Lonjakan Saujana' : ''}</div>
+          </div>
+          ${chartImg ? `<div style="text-align:center; margin-bottom:14px;"><img src="${chartImg}" style="max-width:100%; height:auto; border:1px solid #e2e8f0; border-radius:6px;" alt="Graf Individu" /></div>` : ''}
+          <table style="margin-bottom:14px; border:1px solid #cbd5e1;">
+            <thead><tr><th class="text-left">Peperiksaan</th><th>Markah</th><th>Gred</th><th>Mata GP (${scaleMode})</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:0.82rem; background:#f8fafc;">
+            <strong>Catatan Intervensi Guru:</strong>
+            <p style="margin-top:4px; color:#334155;">${noteText}</p>
+          </div>
+          <div class="slip-sig">
+            <div><div class="sig-line">Tandatangan Guru Subjek Fizik</div></div>
+            <div><div class="sig-line">Tandatangan Ibu Bapa / Penjaga</div></div>
+          </div>
+        `;
+        document.getElementById('slipModal').classList.add('open');
+      }
+
+      function downloadStudentPdf() {
+        const s = students.find(x => x.id === currentModalStudentId);
+        if (!s) return;
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Pustaka jsPDF gagal dimuatkan. Sila semak sambungan internet.', 'error');
+          return;
+        }
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const st = classifyStudent(s);
+
+          doc.setFontSize(11);
+          doc.setFont('helvetica', 'bold');
+          doc.text('MAKTAB RENDAH SAINS MARA BESERI • UNIT FIZIK', 105, 16, { align: 'center' });
+          doc.setFontSize(14);
+          doc.text('SLIP ANALISIS PRESTASI INDIVIDU (T4 - T5)', 105, 23, { align: 'center' });
+          doc.setLineWidth(0.6);
+          doc.line(15, 27, 195, 27);
+
+          doc.setFontSize(10);
+          doc.setFont('helvetica', 'normal');
+          doc.text(`Nama       : ${s.name}`, 15, 36);
+          doc.text(`No. Maktab : ${s.id}`, 15, 42);
+          doc.text(`Kelas      : ${s.class}`, 115, 42);
+          doc.text(`Kumpulan   : ${s.group}`, 15, 48);
+          const cleanStatus = st.label.replace(/[^\x20-\x7E]/g, '').trim() + (st.isLonjakan && st.code !== 'LONJAKAN_SAUJANA' ? ' | Lonjakan Saujana' : '');
+          doc.text(`Status     : ${cleanStatus}`, 115, 48);
+
+          let y = 56;
+          if (studentLineChart) {
+            const imgData = studentLineChart.toBase64Image();
+            doc.addImage(imgData, 'PNG', 18, y, 174, 72);
+            y += 80;
+          }
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFillColor(241, 245, 249);
+          doc.rect(15, y, 180, 8, 'F');
+          doc.text('Peperiksaan', 18, y + 5.5);
+          doc.text('Markah', 95, y + 5.5);
+          doc.text('Gred', 130, y + 5.5);
+          doc.text(`Mata GP (${scaleMode})`, 160, y + 5.5);
+          y += 8;
+
+          doc.setFont('helvetica', 'normal');
+          examOrder.forEach(e => {
+            const m = s.scores[e] ?? null;
+            const g = getGradeInfo(m, scaleMode);
+            doc.rect(15, y, 180, 8);
+            doc.text(e, 18, y + 5.5);
+            doc.text(m === null ? 'TH' : `${m}%`, 95, y + 5.5);
+            doc.text(g.grade, 130, y + 5.5);
+            doc.text(g.gp === null ? '-' : String(g.gp), 160, y + 5.5);
+            y += 8;
+          });
+
+          y += 10;
+          doc.setFont('helvetica', 'bold');
+          doc.text('Catatan Intervensi Guru:', 15, y);
+          doc.setFont('helvetica', 'normal');
+          const noteText = (notesMap[s.id] && notesMap[s.id].text) || 'Tiada catatan direkodkan.';
+          const lines = doc.splitTextToSize(noteText, 176);
+          doc.rect(15, y + 3, 180, 26);
+          doc.text(lines, 18, y + 10);
+
+          const sy = Math.max(y + 58, 250);
+          doc.line(20, sy, 85, sy);
+          doc.line(125, sy, 190, sy);
+          doc.setFontSize(9.5);
+          doc.text('Tandatangan Guru Subjek Fizik', 52.5, sy + 6, { align: 'center' });
+          doc.text('Tandatangan Ibu Bapa / Penjaga', 157.5, sy + 6, { align: 'center' });
+
+          const safeName = s.name.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 24);
+          doc.save(`Slip_Fizik_${s.id}_${safeName}.pdf`);
+          showToast('PDF berjaya dijana & dimuat turun.', 'success');
+        } catch (err) {
+          showToast('Ralat menjana PDF: ' + err.message, 'error');
+        }
+      }
+
+      // ============================================================
+      // 7. IMPORT EXCEL/CSV, GOOGLE SHEETS & EKSPORT CSV
+      // ============================================================
+      function handleImportFile(file) {
+        if (!file || typeof XLSX === 'undefined') {
+          showToast('Pustaka SheetJS tidak tersedia.', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+            mergeImportedRows(rows);
+          } catch (err) {
+            showToast('Gagal membaca fail: ' + err.message, 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function mergeImportedRows(rows) {
+        if (!rows || rows.length === 0) return showToast('Fail kosong.', 'error');
+        const headers = Object.keys(rows[0]);
+        const idCol = headers.find(h => /matrik|maktab|^id$/i.test(h));
+        const nameCol = headers.find(h => /nama/i.test(h));
+        const classCol = headers.find(h => /kelas/i.test(h));
+        const groupCol = headers.find(h => /kump|homeroom/i.test(h));
+        const metaCols = new Set([idCol, nameCol, classCol, groupCol].filter(Boolean));
+        const examCols = headers.filter(h => !metaCols.has(h) && !/kp|bil|no\./i.test(h));
+
+        let updated = 0;
+        examCols.forEach(c => { if (!examOrder.includes(c)) examOrder.push(c); });
+
+        rows.forEach(r => {
+          const id = idCol ? String(r[idCol]).trim().toUpperCase() : '';
+          if (!id) return;
+          let s = students.find(x => x.id === id);
+          if (!s && nameCol) {
+            s = {
+              id,
+              name: String(r[nameCol]).trim(),
+              class: classCol ? String(r[classCol]).trim() : '4 ARDENT',
+              group: groupCol ? String(r[groupCol]).trim() : '-',
+              scores: {}
+            };
+            students.push(s);
+          }
+          if (!s) return;
+          examCols.forEach(c => {
+            const val = r[c];
+            if (val !== '' && val !== null && val !== undefined && !isNaN(Number(val))) {
+              s.scores[c] = Number(val);
+            }
+          });
+          updated++;
+        });
+
+        toExam = examOrder[examOrder.length - 1];
+        fromExam = examOrder.length >= 2 ? examOrder[examOrder.length - 2] : toExam;
+        saveState();
+        populateSelectors();
+        refreshDashboard();
+        showToast(`${updated} rekod pelajar berjaya dikemas kini.`, 'success');
+      }
+
+      function exportCsv() {
+        const headers = ['No Matrik', 'Nama', 'Kelas', 'Kumpulan', ...examOrder];
+        const lines = [headers.join(',')];
+        students.forEach(s => {
+          const row = [
+            s.id,
+            `"${s.name.replace(/"/g, '""')}"`,
+            `"${s.class}"`,
+            s.group,
+            ...examOrder.map(e => s.scores[e] ?? '')
+          ];
+          lines.push(row.join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Analisis_Fizik_MRSM_Beseri_137.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Fail CSV berjaya dieksport.', 'success');
+      }
+
+      // ============================================================
+      // 8. EVENT LISTENERS
+      // ============================================================
+      document.getElementById('btnScaleSPM').addEventListener('click', () => {
+        scaleMode = 'SPM';
+        document.getElementById('btnScaleSPM').classList.add('active');
+        document.getElementById('btnScaleMRSM').classList.remove('active');
+        refreshDashboard();
+      });
+      document.getElementById('btnScaleMRSM').addEventListener('click', () => {
+        scaleMode = 'MRSM';
+        document.getElementById('btnScaleMRSM').classList.add('active');
+        document.getElementById('btnScaleSPM').classList.remove('active');
+        refreshDashboard();
+      });
+
+      ['selectFromExam', 'selectToExam', 'selectClass', 'selectGroup', 'selectStatus', 'selectSort'].forEach(id => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          if (id === 'selectFromExam') fromExam = e.target.value;
+          if (id === 'selectToExam') toExam = e.target.value;
+          refreshDashboard();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', refreshDashboard);
+
+      document.getElementById('quickPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        document.getElementById('selectStatus').value = btn.getAttribute('data-status');
+        refreshDashboard();
+      });
+
+      document.querySelectorAll('.kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.getElementById('selectStatus').value = card.getAttribute('data-kpi-status');
+          refreshDashboard();
+        });
+      });
+
+      document.getElementById('btnViewAllLonjakan').addEventListener('click', () => {
+        document.getElementById('selectStatus').value = 'LONJAKAN_SAUJANA';
+        refreshDashboard();
+      });
+
+      document.body.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-student]');
+        if (trigger) openStudentModal(trigger.getAttribute('data-open-student'));
+      });
+
+      document.getElementById('btnCloseStudentModal').addEventListener('click', () => document.getElementById('studentModal').classList.remove('open'));
+      document.getElementById('btnCloseSlipModal').addEventListener('click', () => document.getElementById('slipModal').classList.remove('open'));
+      document.getElementById('btnOpenSheetsModal').addEventListener('click', () => document.getElementById('sheetsModal').classList.add('open'));
+      document.getElementById('btnCloseSheetsModal').addEventListener('click', () => document.getElementById('sheetsModal').classList.remove('open'));
+      document.getElementById('btnOpenAddExamModal').addEventListener('click', () => document.getElementById('addExamModal').classList.add('open'));
+      document.getElementById('btnCloseAddExamModal').addEventListener('click', () => document.getElementById('addExamModal').classList.remove('open'));
+
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('mNoteInput');
+          const tag = btn.getAttribute('data-note-tag');
+          inp.value = inp.value ? `${inp.value}, ${tag}` : tag;
+        });
+      });
+
+      document.getElementById('btnSaveNote').addEventListener('click', () => {
+        if (!currentModalStudentId) return;
+        const text = document.getElementById('mNoteInput').value.trim();
+        const updatedAt = new Date().toLocaleString('ms-MY');
+        notesMap[currentModalStudentId] = { text, updatedAt };
+        saveNotes();
+        document.getElementById('mNoteSavedInfo').textContent = `Disimpan: ${updatedAt}`;
+        refreshDashboard();
+        showToast('Catatan guru telah disimpan.', 'success');
+      });
+
+      document.getElementById('btnPreviewSlip').addEventListener('click', openSlipPreview);
+      document.getElementById('btnDownloadPdf').addEventListener('click', downloadStudentPdf);
+      document.getElementById('btnDownloadPdfFromSlip').addEventListener('click', downloadStudentPdf);
+
+      document.getElementById('fileImportInput').addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImportFile(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnSyncSheets').addEventListener('click', async () => {
+        const url = document.getElementById('sheetsUrlInput').value.trim();
+        if (!url) return showToast('Sila masukkan URL CSV Google Sheets.', 'error');
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const csvText = await res.text();
+          const wb = XLSX.read(csvText, { type: 'string' });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+          mergeImportedRows(rows);
+          document.getElementById('sheetsModal').classList.remove('open');
+        } catch (err) {
+          showToast('Gagal tarik Google Sheets: ' + err.message, 'error');
+        }
+      });
+
+      document.getElementById('btnConfirmAddExam').addEventListener('click', () => {
+        const name = document.getElementById('newExamNameInput').value.trim();
+        if (!name) return showToast('Sila masukkan nama peperiksaan.', 'error');
+        if (examOrder.includes(name)) return showToast('Peperiksaan ini sudah wujud.', 'error');
+        examOrder.push(name);
+        students.forEach(s => { if (!(name in s.scores)) s.scores[name] = null; });
+        fromExam = toExam;
+        toExam = name;
+        saveState();
+        populateSelectors();
+        refreshDashboard();
+        document.getElementById('newExamNameInput').value = '';
+        document.getElementById('addExamModal').classList.remove('open');
+        showToast(`Peperiksaan "${name}" berjaya ditambah.`, 'success');
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+
+      document.getElementById('btnResetData').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_DATA);
+        students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+        examOrder = [...DEFAULT_EXAMS];
+        toExam = examOrder[examOrder.length - 1];
+        fromExam = examOrder[examOrder.length - 2];
+        saveState();
+        populateSelectors();
+        refreshDashboard();
+        showToast('Data asal 137 pelajar aktif telah dipulihkan.', 'success');
+      });
+
+      // MULA
+      loadState();
+      populateSelectors();
+      refreshDashboard();
+    });
+  </script>
+</body>
+</html>
