@@ -1,0 +1,1646 @@
+[
+  {
+    "id": "RB264004",
+    "name": "ADAM DZAKWAN BIN HASMEEZAR",
+    "group": "T06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 60,
+      "Sem 1 (T4)": 44,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "RB264053",
+    "name": "ADAM MUKHRIZ BIN MOHD MUSTAQIM",
+    "group": "T04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 56,
+      "US2 (T4)": 61,
+      "Final Sem 2 (T4)": 61
+    }
+  },
+  {
+    "id": "RB231264",
+    "name": "AHMAD AQIB QAZI BIN NOOR ADIB",
+    "group": "N04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 82,
+      "Sem 1 (T4)": 67,
+      "US2 (T4)": 60,
+      "Final Sem 2 (T4)": 61
+    }
+  },
+  {
+    "id": "RB264009",
+    "name": "AHMED DEEDAT BIN SYAIFUL ISWADY",
+    "group": "T06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 35,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 48
+    }
+  },
+  {
+    "id": "RB264040",
+    "name": "ALIF IDLAN BIN MOHAMAD JAFRIYUSRIN",
+    "group": "D04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 52,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "KD231031",
+    "name": "AMIRUL ZUHAILY BIN ZULKHAIRI",
+    "group": "Z04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 69,
+      "Sem 1 (T4)": 53,
+      "US2 (T4)": 70,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "RB264011",
+    "name": "ANAS BIN ABDUL HASNAL",
+    "group": "T06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 56,
+      "US2 (T4)": 63,
+      "Final Sem 2 (T4)": 63
+    }
+  },
+  {
+    "id": "RB264075",
+    "name": "ARIF FAHMI BIN IBRAHIM",
+    "group": "N05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": null,
+      "Sem 1 (T4)": 32,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB231060",
+    "name": "AUFA NASUHA BINTI MAT JUSOH",
+    "group": "T05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 43,
+      "Final Sem 2 (T4)": 46
+    }
+  },
+  {
+    "id": "RB264068",
+    "name": "EMIR MIKHAIL BIN ABU HASAN",
+    "group": "T04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 23,
+      "US2 (T4)": 27,
+      "Final Sem 2 (T4)": 30
+    }
+  },
+  {
+    "id": "RB231064",
+    "name": "ISMA DANISH BIN RASMAI @ ROSMI",
+    "group": "N05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 66,
+      "US2 (T4)": 47,
+      "Final Sem 2 (T4)": 67
+    }
+  },
+  {
+    "id": "RB264048",
+    "name": "KHALIF RAYYAN BIN BUDI KUSUMA",
+    "group": "T05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 51,
+      "US2 (T4)": 60,
+      "Final Sem 2 (T4)": 51
+    }
+  },
+  {
+    "id": "RB231074",
+    "name": "MARISSA NURZARA AIMEE BINTI MARZIMI",
+    "group": "Z04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 80,
+      "Sem 1 (T4)": 60,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 67
+    }
+  },
+  {
+    "id": "RB264052",
+    "name": "MOHAMAD SYAHMI AZIM BIN MOHD SAIFUL AZAHAR",
+    "group": "N04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 60,
+      "Sem 1 (T4)": 30,
+      "US2 (T4)": 51,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "RB231111",
+    "name": "MUHAMMAD AIDIL ZAKWAN BIN MOHD ASRI",
+    "group": "Z04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 85,
+      "Sem 1 (T4)": 78,
+      "US2 (T4)": 63,
+      "Final Sem 2 (T4)": 72
+    }
+  },
+  {
+    "id": "RB264041",
+    "name": "MUHAMMAD AIMAN BIN MOHD AZREE",
+    "group": "Z06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 70,
+      "Sem 1 (T4)": 65,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 65
+    }
+  },
+  {
+    "id": "RB231061",
+    "name": "MUHAMMAD FARHAN ADAM BIN MOHD ZAIN",
+    "group": "Z05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 70,
+      "US2 (T4)": 60,
+      "Final Sem 2 (T4)": 75
+    }
+  },
+  {
+    "id": "RB264073",
+    "name": "MUHAMMAD HAZIQ ADDAM BIN BASRI",
+    "group": "D06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": null,
+      "Sem 1 (T4)": 42,
+      "US2 (T4)": 63,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB231157",
+    "name": "MUHAMMAD MUSTAQIM BIN MUKTAR",
+    "group": "D06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 63,
+      "US2 (T4)": 50,
+      "Final Sem 2 (T4)": 48
+    }
+  },
+  {
+    "id": "RB231037",
+    "name": "NUR ALYSHA SAFIYA BINTI NOR AZLI KHAIRUL",
+    "group": "D05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 38,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB264021",
+    "name": "NUR ARISSA QAISARA BINTI MOHD NIZUL IZHAM",
+    "group": "T05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 60,
+      "Sem 1 (T4)": 50,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 47
+    }
+  },
+  {
+    "id": "RB231112",
+    "name": "NUR HUSNA BINTI MOHAMAD FAIRUS",
+    "group": "D06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 88,
+      "Sem 1 (T4)": 72,
+      "US2 (T4)": 78,
+      "Final Sem 2 (T4)": 76
+    }
+  },
+  {
+    "id": "RB231101",
+    "name": "NUR ZARA DELISHA BINTI AZMEER AZWAN",
+    "group": "N05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 44,
+      "US2 (T4)": 43,
+      "Final Sem 2 (T4)": 44
+    }
+  },
+  {
+    "id": "RB231150",
+    "name": "NURUL AINIE ANATI BINTI MOHD AZIZI",
+    "group": "T04",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 37,
+      "US2 (T4)": 27,
+      "Final Sem 2 (T4)": 37
+    }
+  },
+  {
+    "id": "RB231118",
+    "name": "NURUL IMAN BINTI MOHAMMAD ZUHDI",
+    "group": "Z06",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 62,
+      "Sem 1 (T4)": 48,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 51
+    }
+  },
+  {
+    "id": "RB231097",
+    "name": "SITI NUR AMANI BINTI SHAMSUL IZRIN",
+    "group": "Z05",
+    "class": "4 ARDENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 47,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB231269",
+    "name": "ABRAHEM LAZIM HAQIMI BIN ABDUL LATIFF",
+    "group": "N04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 50,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 50
+    }
+  },
+  {
+    "id": "RB231263",
+    "name": "ADAM HARIS BIN MUHD REDZUAN",
+    "group": "Z05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 79,
+      "Sem 1 (T4)": 59,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 71
+    }
+  },
+  {
+    "id": "RB264065",
+    "name": "AHMAD NAQEEB BIN AHMAD RUHAIZAD",
+    "group": "D04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 65,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 71
+    }
+  },
+  {
+    "id": "RB231033",
+    "name": "AIMAN MIKHAIL BIN AZRIL HASRAF",
+    "group": "T05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 31,
+      "US2 (T4)": 60,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB264044",
+    "name": "ALI EMRAN BIN ASNOR",
+    "group": "Z06",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 61,
+      "US2 (T4)": 47,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB264010",
+    "name": "DHIA AMYRA DAMIA BINTI MOHD AMIN",
+    "group": "T04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 82,
+      "Sem 1 (T4)": 67,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 79
+    }
+  },
+  {
+    "id": "RB264014",
+    "name": "ILMI MUHAMMAD BIN NURUL HAFIZ",
+    "group": "D05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 62,
+      "US2 (T4)": 50,
+      "Final Sem 2 (T4)": 68
+    }
+  },
+  {
+    "id": "RB264070",
+    "name": "IRSYAD AL-FATEH BIN MOHD NORDIN",
+    "group": "D05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": null,
+      "Sem 1 (T4)": 50,
+      "US2 (T4)": 60,
+      "Final Sem 2 (T4)": 61
+    }
+  },
+  {
+    "id": "RB231268",
+    "name": "MUHAMAD ALHAFIZ BIN ZULKIPLY",
+    "group": "D06",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 21,
+      "Sem 1 (T4)": 32,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 32
+    }
+  },
+  {
+    "id": "RB231219",
+    "name": "MUHAMMAD AIMAN IQBAL BIN ZABRI",
+    "group": "T05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 49,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 70
+    }
+  },
+  {
+    "id": "RB231040",
+    "name": "MUHAMMAD IQBAL AFIQ BIN NORDI SYUHAIZI",
+    "group": "T04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 45,
+      "US2 (T4)": 51,
+      "Final Sem 2 (T4)": 46
+    }
+  },
+  {
+    "id": "RB231001",
+    "name": "NIK AHMAD DANISH BIN NIK LOKMAN HAKIM",
+    "group": "Z06",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 61,
+      "Final Sem 2 (T4)": 62
+    }
+  },
+  {
+    "id": "RB264057",
+    "name": "NOR ELISYA RAUDHAH BINTI NORHISHAM",
+    "group": "N04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 40,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 45
+    }
+  },
+  {
+    "id": "RB231110",
+    "name": "NUR ALIYA BATRISYA BINTI FARRIS JASREEN",
+    "group": "D04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 59,
+      "Sem 1 (T4)": 36,
+      "US2 (T4)": 70,
+      "Final Sem 2 (T4)": 65
+    }
+  },
+  {
+    "id": "RB231013",
+    "name": "NUR FARIESYA IZZATI BINTI MOHAMAD NADZREEN",
+    "group": "D05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 35,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 61,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB231012",
+    "name": "NUR HIDAYAH AWATIF BINTI ABDULLAH",
+    "group": "N05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 50,
+      "Final Sem 2 (T4)": 61
+    }
+  },
+  {
+    "id": "RB231006",
+    "name": "NUR KAISYA MAISARA BINTI ASRI",
+    "group": "Z04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 66,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 70
+    }
+  },
+  {
+    "id": "RB264017",
+    "name": "NUR QAIREEN ZHAFIRAH BINTI MOHD RIZAL",
+    "group": "Z06",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 74,
+      "Sem 1 (T4)": 58,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB231016",
+    "name": "NUR QAYSARA HUMAIRA BINTI MOHD ABD MUHAYMIN",
+    "group": "T04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 56,
+      "Sem 1 (T4)": 58,
+      "US2 (T4)": 60,
+      "Final Sem 2 (T4)": 64
+    }
+  },
+  {
+    "id": "RB231144",
+    "name": "NUR SYIFFA HUMAIRA BINTI MOHAMED EFFENDY",
+    "group": "Z06",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 62,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 54
+    }
+  },
+  {
+    "id": "RB231143",
+    "name": "PUTERI DAYANA BINTI MOHD ASRUL AFFENDI",
+    "group": "N04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 28,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 30
+    }
+  },
+  {
+    "id": "RB231105",
+    "name": "RIA QHALISHA BINTI REDZUAN",
+    "group": "T04",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 41,
+      "US2 (T4)": 67,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB264022",
+    "name": "SAFIYYA BINTI MUHAMMAD SHUFI",
+    "group": "T06",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 91,
+      "Sem 1 (T4)": 79,
+      "US2 (T4)": 63,
+      "Final Sem 2 (T4)": 86
+    }
+  },
+  {
+    "id": "RB264036",
+    "name": "TASNEEM WAFIYYAH BINTI HASHIR AIMAN",
+    "group": "T05",
+    "class": "4 BRILLIANT",
+    "scores": {
+      "US1 (T4)": 23,
+      "Sem 1 (T4)": 42,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 50
+    }
+  },
+  {
+    "id": "RB231008",
+    "name": "AFIQ RASYAD BIN ANUAR",
+    "group": "D06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 88,
+      "Sem 1 (T4)": 60,
+      "US2 (T4)": 39,
+      "Final Sem 2 (T4)": 57
+    }
+  },
+  {
+    "id": "RB231265",
+    "name": "AHMAD HADIF AMANI BIN HASMADI",
+    "group": "N05",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 33,
+      "US2 (T4)": 49,
+      "Final Sem 2 (T4)": 46
+    }
+  },
+  {
+    "id": "RB264046",
+    "name": "ALEESYA BINTI NORMAN",
+    "group": "Z06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 52,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "RB231217",
+    "name": "AQIL RIFQI BIN ARZMI",
+    "group": "D06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 76,
+      "Sem 1 (T4)": 70,
+      "US2 (T4)": 71,
+      "Final Sem 2 (T4)": 66
+    }
+  },
+  {
+    "id": "RB264045",
+    "name": "AZIFF DARIMI BIN MOHD AZAN",
+    "group": "T04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 59,
+      "Sem 1 (T4)": 72,
+      "US2 (T4)": 59,
+      "Final Sem 2 (T4)": 67
+    }
+  },
+  {
+    "id": "RB264013",
+    "name": "DAMIA ZAHRA BINTI MOHD SHAH RIZAL",
+    "group": "D04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 70,
+      "US2 (T4)": 49,
+      "Final Sem 2 (T4)": 58
+    }
+  },
+  {
+    "id": "RB231051",
+    "name": "MUHAMMAD ADAM BIN MOHD NIZAM",
+    "group": "Z04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 91,
+      "Sem 1 (T4)": 72,
+      "US2 (T4)": 61,
+      "Final Sem 2 (T4)": 77
+    }
+  },
+  {
+    "id": "RB231160",
+    "name": "MUHAMMAD ADAM FITRI BIN ZAKARIA",
+    "group": "Z05",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 28,
+      "US2 (T4)": 31,
+      "Final Sem 2 (T4)": 33
+    }
+  },
+  {
+    "id": "RB264012",
+    "name": "MUHAMMAD ADAM HAIKAL BIN MOHD SYAZWAN",
+    "group": "Z06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 38,
+      "US2 (T4)": 31,
+      "Final Sem 2 (T4)": 33
+    }
+  },
+  {
+    "id": "RB231165",
+    "name": "MUHAMMAD ANIQ IDZIAD BIN ROSMADI",
+    "group": "N05",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 60,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 70
+    }
+  },
+  {
+    "id": "RB231262",
+    "name": "MUHAMMAD KHALID HAIQAL BIN MOHD KHALIL",
+    "group": "T05",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 47,
+      "US2 (T4)": 51,
+      "Final Sem 2 (T4)": 57
+    }
+  },
+  {
+    "id": "RB231002",
+    "name": "MUHAMMAD ZHARIEF ADAM BIN KHAIRUL AZMEER",
+    "group": "Z04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 53,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB231273",
+    "name": "NUR AISYAH BINTI AZIZAN",
+    "group": "T06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 31,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 30
+    }
+  },
+  {
+    "id": "RB264028",
+    "name": "NUR AZYANI FADHLIN BINTI MOHAMAD YAZID",
+    "group": "Z06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 45,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 50
+    }
+  },
+  {
+    "id": "RB231226",
+    "name": "NURARIANA NATASYA BINTI MOHAMAD ZAMRI",
+    "group": "T06",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 36,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB231236",
+    "name": "NURUL ARMIRA FATIHAH BINTI AHMAD RIZAL",
+    "group": "N04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 40,
+      "US2 (T4)": 59,
+      "Final Sem 2 (T4)": 43
+    }
+  },
+  {
+    "id": "RB231091",
+    "name": "NURUL HUDA BINTI HANAFI",
+    "group": "Z05",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 43,
+      "Final Sem 2 (T4)": 41
+    }
+  },
+  {
+    "id": "RB231120",
+    "name": "RUZANNA BINTI MOHD RAFIQ",
+    "group": "Z05",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 56,
+      "Sem 1 (T4)": 40,
+      "US2 (T4)": 39,
+      "Final Sem 2 (T4)": 43
+    }
+  },
+  {
+    "id": "RB231114",
+    "name": "SHAHRIL SYAFIR BIN MOHD FUAD",
+    "group": "T04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 35,
+      "Sem 1 (T4)": 44,
+      "US2 (T4)": 47,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB264007",
+    "name": "YUSRA BINTI YUSUFF",
+    "group": "D04",
+    "class": "4 COMPETENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 60,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "KG231070",
+    "name": "AMIR ZAFRAN BIN AZIZAN",
+    "group": "N04",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 34,
+      "US2 (T4)": 29,
+      "Final Sem 2 (T4)": 36
+    }
+  },
+  {
+    "id": "RB264020",
+    "name": "AUNI NASUHA BINTI AHMAD TARMIZI",
+    "group": "T06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB231027",
+    "name": "DAMIA ERYNA BINTI IDIRWAN",
+    "group": "D05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 35,
+      "Sem 1 (T4)": 50,
+      "US2 (T4)": 50,
+      "Final Sem 2 (T4)": 47
+    }
+  },
+  {
+    "id": "RB231039",
+    "name": "IRISSOFEA AKMAL BINTI MOHD FIRDAUS KAMAL",
+    "group": "N04",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 74,
+      "Sem 1 (T4)": 43,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB264039",
+    "name": "MUHAMAD AFHAM ZUHRI BIN MOHD FISHAM",
+    "group": "N05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 85,
+      "Sem 1 (T4)": 82,
+      "US2 (T4)": 84,
+      "Final Sem 2 (T4)": 81
+    }
+  },
+  {
+    "id": "RB231178",
+    "name": "MUHAMMAD AFEEF ALIUDDIN BIN HELMI",
+    "group": "Z06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 37,
+      "US2 (T4)": 33,
+      "Final Sem 2 (T4)": 45
+    }
+  },
+  {
+    "id": "RB264074",
+    "name": "MUHAMMAD FATHIE BIN MOHD SAIFUL BAHRI",
+    "group": "D06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": null,
+      "Sem 1 (T4)": 63,
+      "US2 (T4)": 63,
+      "Final Sem 2 (T4)": 71
+    }
+  },
+  {
+    "id": "RB264067",
+    "name": "MUHAMMAD HAIKAL BIN MOHD FARHAN",
+    "group": "T05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 23,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB264061",
+    "name": "MUHAMMAD HARITH IMAN BIN ZAM",
+    "group": "T06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 29,
+      "Sem 1 (T4)": 27,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 36
+    }
+  },
+  {
+    "id": "RB231053",
+    "name": "MUHAMMAD IKHWAN FARIS BIN MOHD KHAIRUL ANUAR",
+    "group": "D04",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 74,
+      "Sem 1 (T4)": 60,
+      "US2 (T4)": 70,
+      "Final Sem 2 (T4)": 72
+    }
+  },
+  {
+    "id": "RB231209",
+    "name": "MUHAMMAD IZZAN BIN MOHD YUSNI",
+    "group": "N04",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 48,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB231094",
+    "name": "MUHAMMAD RAFIEUDDIN ARSYAD BIN ZULKEFFLEY",
+    "group": "D05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 57,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB231215",
+    "name": "MUHAMMAD RIZQY BIN NORLIZAM",
+    "group": "Z04",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 46,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB231153",
+    "name": "NUR AIMI IZZATI BINTI ABDUL RAZAK",
+    "group": "N05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 56,
+      "Sem 1 (T4)": 55,
+      "US2 (T4)": 43,
+      "Final Sem 2 (T4)": 45
+    }
+  },
+  {
+    "id": "RB264018",
+    "name": "NUR ANDREANNA DANIA BINTI MOHD HAFIZ",
+    "group": "D06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 48,
+      "US2 (T4)": 32,
+      "Final Sem 2 (T4)": 55
+    }
+  },
+  {
+    "id": "RB231121",
+    "name": "NUR SYAFEA ZAFIRA BINTI MOHD ZULHAIMI",
+    "group": "T06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 43,
+      "US2 (T4)": 30,
+      "Final Sem 2 (T4)": 30
+    }
+  },
+  {
+    "id": "RB231155",
+    "name": "NURFAJARINA WADHIHAH BINTI ZULHILME",
+    "group": "D05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 41,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB231127",
+    "name": "QISTINA BATRISYA BINTI MOHD IRFAN",
+    "group": "D05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 40,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB264034",
+    "name": "RAISHA BINTI MOHAMAD FHARID",
+    "group": "Z05",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 35,
+      "Sem 1 (T4)": 31,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 32
+    }
+  },
+  {
+    "id": "RB231234",
+    "name": "SURIA AQILAH BT AMIR HISHAM ALBAQRI",
+    "group": "D06",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 63,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 67
+    }
+  },
+  {
+    "id": "RB231049",
+    "name": "WAN MUHAMMAD HAZIQ BIN WAN ZAIMIZY",
+    "group": "T04",
+    "class": "4 DILIGENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 47,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 57
+    }
+  },
+  {
+    "id": "RB264006",
+    "name": "AHMAD DANIAL SHAFIY BIN MOHD REDZUAN",
+    "group": "Z06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 35,
+      "Sem 1 (T4)": 28,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 23
+    }
+  },
+  {
+    "id": "RB231018",
+    "name": "AININ ZUHAYRA BINTI ZULAZMI",
+    "group": "D04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 38,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 32
+    }
+  },
+  {
+    "id": "RB231098",
+    "name": "ALEYSHA DARWISYAH BINTI MIRKHARIZAL",
+    "group": "N05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 26,
+      "Sem 1 (T4)": 32,
+      "US2 (T4)": 43,
+      "Final Sem 2 (T4)": 45
+    }
+  },
+  {
+    "id": "RB231224",
+    "name": "AR RAYYAN BIN ABDUL RAHMAN",
+    "group": "D06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 48,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 45
+    }
+  },
+  {
+    "id": "RB231058",
+    "name": "EIDA ALISHA BINTI QAMARUL AZMAN",
+    "group": "T06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 43,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 50
+    }
+  },
+  {
+    "id": "RB231251",
+    "name": "IRFAN BIN NOR AZIZAM",
+    "group": "T05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 68,
+      "Sem 1 (T4)": 61,
+      "US2 (T4)": 51,
+      "Final Sem 2 (T4)": 59
+    }
+  },
+  {
+    "id": "RB231196",
+    "name": "IZZ MUQHOROBYN BIN MOHD SHAHIZAD",
+    "group": "T05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 71,
+      "Sem 1 (T4)": 57,
+      "US2 (T4)": 43,
+      "Final Sem 2 (T4)": 56
+    }
+  },
+  {
+    "id": "RB264008",
+    "name": "MUHAMMAD AIDIL HAIKAL BIN AAN SAPUTRA",
+    "group": "D05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 31,
+      "US2 (T4)": 20,
+      "Final Sem 2 (T4)": 38
+    }
+  },
+  {
+    "id": "RB231168",
+    "name": "MUHAMMAD ALIFF EMRAN BIN AZIZ",
+    "group": "D06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 56,
+      "Sem 1 (T4)": 37,
+      "US2 (T4)": 18,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB264059",
+    "name": "MUHAMMAD EDZRY NAUFAL BIN MOHD DANIAL",
+    "group": "Z04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 56,
+      "Sem 1 (T4)": 56,
+      "US2 (T4)": 69,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB264050",
+    "name": "MUHAMMAD FARISH ZAQUAN BIN NORHISAM",
+    "group": "D04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 47,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 41
+    }
+  },
+  {
+    "id": "RB231003",
+    "name": "NAQIB ZAFAR BIN NAJIB",
+    "group": "Z05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 45,
+      "US2 (T4)": 31,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "RB264043",
+    "name": "NIK ISMAHANIE BINTI NIK FIRDAUS",
+    "group": "Z04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 36,
+      "US2 (T4)": 33,
+      "Final Sem 2 (T4)": 35
+    }
+  },
+  {
+    "id": "RB264064",
+    "name": "NOR ELIAS RAYYAN BIN NORHISHAM",
+    "group": "T06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 45,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 52
+    }
+  },
+  {
+    "id": "RB231115",
+    "name": "NUR AINA AMIRA BINTI SAIFUL ZANUAR",
+    "group": "Z06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 27,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 37
+    }
+  },
+  {
+    "id": "RB231128",
+    "name": "NUR AINA ASYIQIN BINTI MOHD LUKMAN",
+    "group": "Z04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 49,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 53
+    }
+  },
+  {
+    "id": "RB264003",
+    "name": "NUR ALYA BATRISYIA BINTI MOHD KHAIRI",
+    "group": "D04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 29,
+      "Sem 1 (T4)": 35,
+      "US2 (T4)": 45,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB231132",
+    "name": "NUR ALYAA SYAFIQAH BINTI MOHD FIKRI",
+    "group": "D04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 76,
+      "Sem 1 (T4)": 61,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 66
+    }
+  },
+  {
+    "id": "RB231036",
+    "name": "NUR ARISHA ZULAIKHA BINTI MOHD SHAIFUL AZAD",
+    "group": "D06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 40,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB231228",
+    "name": "NURUL HIDAYAH BINTI MOHAMAD SHAR FIKRI",
+    "group": "N04",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 36,
+      "US2 (T4)": 35,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB264066",
+    "name": "SAYYID AQLAN BIN SHAHANUN",
+    "group": "Z06",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 26,
+      "US2 (T4)": 61,
+      "Final Sem 2 (T4)": 44
+    }
+  },
+  {
+    "id": "RB231187",
+    "name": "TENGKU RAYYAN ZULKARNAIN BIN ZULKIFLE",
+    "group": "Z05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 32,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 42
+    }
+  },
+  {
+    "id": "RB231081",
+    "name": "WAN NUR AISYAH BINTI WAN NIZAM",
+    "group": "T05",
+    "class": "4 EFFICIENT",
+    "scores": {
+      "US1 (T4)": 65,
+      "Sem 1 (T4)": 60,
+      "US2 (T4)": 55,
+      "Final Sem 2 (T4)": 63
+    }
+  },
+  {
+    "id": "RB264076",
+    "name": "AHMAD AYSAR BIN HELMI FADZLI",
+    "group": "T05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": null,
+      "Sem 1 (T4)": 64,
+      "US2 (T4)": 84,
+      "Final Sem 2 (T4)": 78
+    }
+  },
+  {
+    "id": "RB231024",
+    "name": "AIN AFIFAH BINTI AHMAD",
+    "group": "D06",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 79,
+      "Sem 1 (T4)": 61,
+      "US2 (T4)": 65,
+      "Final Sem 2 (T4)": 75
+    }
+  },
+  {
+    "id": "RB231031",
+    "name": "AINUL BALQIS BINTI MAZRUL NIZAM",
+    "group": "D05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 44,
+      "US2 (T4)": 63,
+      "Final Sem 2 (T4)": 50
+    }
+  },
+  {
+    "id": "RB231213",
+    "name": "AKIF NABHAN FITRY BIN AHMAD FAHMIE",
+    "group": "D05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 52,
+      "US2 (T4)": 49,
+      "Final Sem 2 (T4)": 54
+    }
+  },
+  {
+    "id": "RB264031",
+    "name": "AZZAM BIN MOHD AMIN",
+    "group": "Z05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 74,
+      "Sem 1 (T4)": 59,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 70
+    }
+  },
+  {
+    "id": "RB231119",
+    "name": "FAIQAH AWFIYAH BINTI MOHD FAZIL NOR",
+    "group": "N05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 56,
+      "Sem 1 (T4)": 37,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 53
+    }
+  },
+  {
+    "id": "RB231211",
+    "name": "FARAH NURSYAMIMI BINTI MOHAMAD FAIRUL NIZAM",
+    "group": "D04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 25,
+      "US2 (T4)": 33,
+      "Final Sem 2 (T4)": 36
+    }
+  },
+  {
+    "id": "RB264047",
+    "name": "MOHAMAD DAREUS HAIQAL BIN ZAHARIN",
+    "group": "N05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 71,
+      "Sem 1 (T4)": 65,
+      "US2 (T4)": 80,
+      "Final Sem 2 (T4)": 84
+    }
+  },
+  {
+    "id": "RB264035",
+    "name": "MOHAMAD NAUFAL BIN MOHD NASIR",
+    "group": "N04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 47,
+      "Sem 1 (T4)": 48,
+      "US2 (T4)": 51,
+      "Final Sem 2 (T4)": 62
+    }
+  },
+  {
+    "id": "RB231163",
+    "name": "MUHAMMAD ANAS RIDHAUDDIN BIN AZMI",
+    "group": "N04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 59,
+      "Sem 1 (T4)": 43,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 40
+    }
+  },
+  {
+    "id": "RB231199",
+    "name": "MUHAMMAD FARIS HAZMI BIN MOHAMED NORDIN",
+    "group": "N04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 41,
+      "Sem 1 (T4)": 30,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 48
+    }
+  },
+  {
+    "id": "RB264002",
+    "name": "MUHAMMAD ILHAM HANI BIN SAIFUL HASNOL",
+    "group": "T06",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 71,
+      "Sem 1 (T4)": 59,
+      "US2 (T4)": 57,
+      "Final Sem 2 (T4)": 61
+    }
+  },
+  {
+    "id": "RB264016",
+    "name": "MUHAMMAD SYAFIQ HAZMI BIN MOHD RAMADZAN",
+    "group": "T06",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 50,
+      "Sem 1 (T4)": 43,
+      "US2 (T4)": 51,
+      "Final Sem 2 (T4)": 53
+    }
+  },
+  {
+    "id": "RB264054",
+    "name": "MUHAMMAD WA'IE BIN MOHAMAD ROSHIDIN",
+    "group": "Z06",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 37,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 60
+    }
+  },
+  {
+    "id": "RB231141",
+    "name": "NUR ARISSA BINTI REDZUAN",
+    "group": "T04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 38,
+      "Sem 1 (T4)": 31,
+      "US2 (T4)": 47,
+      "Final Sem 2 (T4)": 46
+    }
+  },
+  {
+    "id": "RB231134",
+    "name": "NUR ASFA DINI BINTI MOHD YAZIR",
+    "group": "T05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 46,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 46
+    }
+  },
+  {
+    "id": "RB231026",
+    "name": "NUR IMAN ZAHRA'A BINTI MAZLAN",
+    "group": "N05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 18,
+      "Sem 1 (T4)": 29,
+      "US2 (T4)": 20,
+      "Final Sem 2 (T4)": 32
+    }
+  },
+  {
+    "id": "RB231029",
+    "name": "NUR RAISYA ERYNA BINTI MOHD AZMI TAN",
+    "group": "Z05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 91,
+      "Sem 1 (T4)": 66,
+      "US2 (T4)": 61,
+      "Final Sem 2 (T4)": 66
+    }
+  },
+  {
+    "id": "RB231202",
+    "name": "NURQASEH QISTINA BINTI ZULKHAIRI",
+    "group": "T06",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 24,
+      "Sem 1 (T4)": 36,
+      "US2 (T4)": 53,
+      "Final Sem 2 (T4)": 39
+    }
+  },
+  {
+    "id": "RB231152",
+    "name": "NURSYAFIQA BATRISYA BINTI AHMAD",
+    "group": "N04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 23,
+      "US2 (T4)": 37,
+      "Final Sem 2 (T4)": 36
+    }
+  },
+  {
+    "id": "RB231270",
+    "name": "SITI NURNAQHIESSYA ADRIANA BINTI ROSNIEYZAM",
+    "group": "T04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 44,
+      "Sem 1 (T4)": 31,
+      "US2 (T4)": 41,
+      "Final Sem 2 (T4)": 37
+    }
+  },
+  {
+    "id": "RB231245",
+    "name": "SITI SALSABILLA NURSYIFA BINTI SAIPULLIZAM",
+    "group": "Z04",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 32,
+      "Sem 1 (T4)": 34,
+      "US2 (T4)": 39,
+      "Final Sem 2 (T4)": 30
+    }
+  },
+  {
+    "id": "RB264033",
+    "name": "SYAHRIL AMSYAR BIN MOHAMED LUTFI",
+    "group": "D05",
+    "class": "4 FABULOUS",
+    "scores": {
+      "US1 (T4)": 53,
+      "Sem 1 (T4)": 66,
+      "US2 (T4)": 71,
+      "Final Sem 2 (T4)": 65
+    }
+  }
+]
